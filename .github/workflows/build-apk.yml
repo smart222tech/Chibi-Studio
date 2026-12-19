@@ -6,6 +6,7 @@ on:
     paths:
       - "Chibi_Studio.zip"
       - ".github/workflows/build-apk.yml"
+      - "game-overhaul/**"
 
 permissions:
   contents: read
@@ -33,6 +34,11 @@ jobs:
           unzip -q Chibi_Studio.zip -d "$RUNNER_TEMP/chibi"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
+          mkdir -p "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game"
+          cp -R game-overhaul/. "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/"
+          test -s "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/index.html"
+          test -s "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/game.js"
+          node --check "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/game.js"
 
       - name: Inspect game sources
         working-directory: ${{ runner.temp }}/chibi

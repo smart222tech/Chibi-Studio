@@ -34,6 +34,18 @@ jobs:
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
 
+      - name: Inspect game sources
+        working-directory: ${{ runner.temp }}/chibi
+        run: |
+          echo "=== ARCHIVE FILES ==="
+          find ChibiStudio -maxdepth 6 -type f | sort
+          echo "=== WEB ENTRYPOINTS ==="
+          find ChibiStudio -type f \\( -name 'index.html' -o -name '*.js' -o -name '*.css' \\) -print | sort
+          echo "=== MANIFEST ==="
+          sed -n '1,220p' ChibiStudio/app/src/main/AndroidManifest.xml
+          echo "=== APP SOURCE FILES ==="
+          find ChibiStudio/app/src/main -type f \\( -name '*.kt' -o -name '*.java' \\) -print
+
       - name: Build debug APK
         working-directory: ${{ runner.temp }}/chibi/ChibiStudio
         run: gradle assembleDebug --stacktrace

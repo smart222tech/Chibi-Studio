@@ -38,7 +38,18 @@ jobs:
           cp -R game-overhaul/. "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/"
           test -s "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/index.html"
           test -s "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/game.js"
-          node --check "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/game.js"
+          node --check "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/studio.js"
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          p = Path(__import__("os").environ["RUNNER_TEMP"]) / "chibi/ChibiStudio/app/src/main/AndroidManifest.xml"
+          ns = "http://schemas.android.com/apk/res/android"
+          ET.register_namespace("android", ns)
+          tree = ET.parse(p)
+          for activity in tree.getroot().findall("./application/activity"):
+              activity.set("{"+ns+"}screenOrientation", "portrait")
+          tree.write(p, encoding="utf-8", xml_declaration=True)
+          PY
 
       - name: Build debug APK
         working-directory: ${{ runner.temp }}/chibi/ChibiStudio

@@ -28,6 +28,14 @@ return '<g stroke="#46334b" stroke-width="3" stroke-linejoin="round"><g fill="'+
 (c.glasses?'<g fill="none" stroke="#49334c" stroke-width="5"><rect x="88" y="132" width="49" height="43" rx="'+(c.glasses===2?23:10)+'"/><rect x="163" y="132" width="49" height="43" rx="'+(c.glasses===2?23:10)+'"/><path d="M137 147 Q150 140 163 147"/></g>':'')+
 (c.hat?'<g fill="'+a+'">'+['','<path d="M82 82 Q90 23 150 25 Q210 23 218 82Z"/>','<path d="M85 82 L100 30 200 30 215 82Z"/>','<path d="M82 82 L90 20 130 53 150 12 170 53 210 20 218 82Z"/>'][c.hat%4]+'<path d="M70 82 Q150 65 230 82 L225 94 Q150 81 75 94Z" fill="'+k+'"/></g>':'')+'</g>';
 }
+function scenery(i){switch(i){
+case 2:case 7:return '<path d="M0 270 Q75 250 150 275 T300 270 V400 H0Z" fill="#68b7db"/><path d="M20 305 q30 -12 60 0 M190 330 q30 -12 65 0" fill="none" stroke="#d7f6ff" stroke-width="4"/>';
+case 3:case 9:return Array.from({length:8},(_,n)=>'<rect x="'+(n*42-8)+'" y="'+(170+(n%3)*28)+'" width="38" height="160" fill="#44416d"/><path d="M'+(n*42)+' 225 h20 m-20 20 h20 m-20 20 h20" stroke="#f9d991" stroke-width="5"/>').join('');
+case 4:return Array.from({length:6},(_,n)=>'<g transform="translate('+(n*60)+' '+(n%2*20)+')"><rect x="-5" y="215" width="10" height="95" fill="#97634c"/><circle cy="205" r="36" fill="#70b87a"/></g>').join('');
+case 5:return '<path d="M0 275 L70 180 130 260 210 155 300 270 V340 H0Z" fill="#c58470"/><path d="M0 300 Q80 260 160 300 T300 290 V400 H0Z" fill="#eab77e"/>';
+case 8:return '<path d="M20 260 V155 L90 105 160 155 V260Z" fill="#c59b83"/><path d="M10 160 L90 90 170 160Z" fill="#986d69"/><rect x="60" y="180" width="45" height="50" fill="#ffe4ae"/>';
+case 10:return '<path d="M0 270 L75 155 135 240 210 135 300 265 V350 H0Z" fill="#b5c9e2"/><path d="M0 300 Q80 260 160 300 T300 290 V400 H0Z" fill="#f8fbff"/>';
+default:return '<g fill="#fff" opacity=".65"><ellipse cx="45" cy="95" rx="33" ry="12"/><ellipse cx="235" cy="125" rx="40" ry="13"/></g>';}}
 function bgArt(i){let b=bg[i%bg.length];return '<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+b[0]+'"/><stop offset="1" stop-color="'+b[1]+'"/></linearGradient></defs><rect width="300" height="400" fill="url(#sky)"/><circle cx="242" cy="66" r="34" fill="#fff4cc" opacity=".8"/><path d="M0 300 Q75 255 150 310 T300 290 V400 H0Z" fill="'+b[0]+'" opacity=".65"/><path d="M0 345 Q90 310 180 350 T300 335 V400 H0Z" fill="'+b[1]+'"/><g fill="#fff" opacity=".65" font-size="25"><text x="25" y="70">'+b[2]+'</text><text x="255" y="180">'+b[2]+'</text></g>'}
 function renderStage(){let stage=$('stage');if(tab!==1){stage.innerHTML=bgArt(0)+'<g>'+figure(ch)+'</g>';return;}
 stage.innerHTML=bgArt(scene.bg)+scene.items.map((it,i)=>'<g class="sceneChar" data-i="'+i+'" transform="translate('+it.x+' '+it.y+') scale('+it.scale+')">'+figure(it.char)+'</g>').join('');

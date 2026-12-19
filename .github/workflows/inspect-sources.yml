@@ -27,5 +27,7 @@ jobs:
           find "$RUNNER_TEMP/chibi" -type f \( -name '*.kt' -o -name '*.java' -o -name 'AndroidManifest.xml' \) -print | sort
           echo "=== HTML PREVIEW ==="
           find "$RUNNER_TEMP/chibi" -name 'index.html' -type f -print -exec sed -n '1,180p' {} \;
+          echo "=== GAME JS AND CSS ==="
+          for f in "$RUNNER_TEMP"/chibi/ChibiStudio/app/src/main/assets/game/*.js "$RUNNER_TEMP"/chibi/ChibiStudio/app/src/main/assets/game/*.css; do echo "--- $f ---"; cat "$f"; done
           echo "=== KOTLIN PREVIEW ==="
           find "$RUNNER_TEMP/chibi" -name '*.kt' -type f -print -exec sed -n '1,220p' {} \;

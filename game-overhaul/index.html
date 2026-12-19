@@ -21,7 +21,7 @@
   <div class="section-head"><div><span class="eyebrow">YOUR ADVENTURE</span><h2 data-i18n="continue">Продолжить приключение</h2></div><span class="streak">🔥 <b id="streak">1</b> <small data-i18n="dayStreak">день подряд</small></span></div>
   <div class="quick-grid">
     <button class="quick-card pink" data-screen="character"><span>👗</span><b data-i18n="character">Мой персонаж</b><small data-i18n="characterSub">Стиль без границ</small></button>
-    <button class="quick-card lilac" data-screen="games"><span>🎮</span><b data-i18n="miniGames">Мини-игры</b><small data-i18n="gamesSub">Играй и получай награды</small></button>
+    <button class="quick-card lilac" data-screen="games"><span>🎮</span><b data-i18n="miniGames">Мини-игры</b><small data-i18n="gamesSub">Играй и получай награды</small></button><button class="quick-card peach" data-screen="studio"><span>🎨</span><b>Chibi Studio</b><small>Создай свою сцену</small></button>
     <button class="quick-card mint" data-screen="homeRoom"><span>🏡</span><b data-i18n="myHome">Мой дом</b><small data-i18n="homeSub2">Уютный уголок</small></button>
     <button class="quick-card peach" data-screen="pets"><span>🐾</span><b data-i18n="pets">Питомцы</b><small data-i18n="petsSub">Новые друзья ждут</small></button>
   </div>
@@ -45,6 +45,11 @@
   <div class="character-layout"><div class="character-preview"><div id="editorAvatar" class="avatar-hero large"><span class="avatar-hair">〰</span><span class="avatar-face">◡</span><span class="avatar-body">♡</span></div><input id="heroName" maxlength="16" value="Sakura" aria-label="Character name"><div class="preview-tag">✨ <span data-i18n="yourHero">Твой герой</span></div></div>
   <div class="editor-panel"><div class="editor-tabs"><button class="selected" data-tab="hair" data-i18n="hair">Волосы</button><button data-tab="skin" data-i18n="skin">Кожа</button><button data-tab="outfit" data-i18n="outfit">Одежда</button><button data-tab="accessory" data-i18n="accessory">Аксессуары</button><button data-tab="eyes" data-i18n="eyes">Глаза</button></div><div id="editorOptions" class="option-grid"></div><button id="saveCharacter" class="primary full" data-i18n="saveLook">Сохранить образ ✓</button></div></div>
   <div class="info-card"><span>💡</span><div><b data-i18n="styleTip">Твой стиль — твои правила</b><p data-i18n="styleTipText">Новые причёски и аксессуары можно получить в магазине за монеты.</p></div></div>
+</section>
+<section class="screen" id="screen-studio">
+  <div class="page-heading"><span class="eyebrow">CREATIVE STUDIO</span><h1>Твоя собственная сцена</h1><p>Добавляй героев, питомцев и декор. Перетаскивай предметы и сохраняй картинку.</p></div>
+  <div class="studio-board"><svg id="studioCanvas" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="studioSky" x2="0" y2="1"><stop stop-color="#d9eaff"/><stop offset="1" stop-color="#ffe8f2"/></linearGradient></defs><rect width="900" height="520" rx="26" fill="url(#studioSky)"/><circle cx="760" cy="90" r="44" fill="#fff5bf"/><path d="M0 400 Q180 330 350 405 T700 390 T900 400 V520 H0Z" fill="#bcebd7"/><path d="M0 455 Q200 400 450 460 T900 450 V520 H0Z" fill="#9dd8ba"/></svg></div>
+  <div class="studio-tools"><div class="studio-tool-row"><button class="secondary" data-add="🧑‍🎤">🧑‍🎤 Герой</button><button class="secondary" data-add="🐱">🐱 Питомец</button><button class="secondary" data-add="🌸">🌸 Цветы</button><button class="secondary" data-add="🏡">🏡 Дом</button><button class="secondary" data-add="⭐">⭐ Звезда</button><button class="secondary" data-add="🌈">🌈 Радуга</button></div><div class="studio-tool-row"><button class="secondary" data-studio="up">＋</button><button class="secondary" data-studio="down">－</button><button class="secondary" data-studio="flip">↔</button><button class="secondary" data-studio="delete">🗑 Удалить</button><button class="primary" id="saveScene">📸 Сохранить сцену</button></div></div>
 </section>
 <section class="screen" id="screen-games">
   <div class="page-heading"><span class="eyebrow">PLAY & EARN</span><h1 data-i18n="gamesTitle">Время играть!</h1><p data-i18n="gamesIntro">Играй, улучшай рекорды и собирай награды.</p></div>

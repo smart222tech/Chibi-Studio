@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fff0f7">
+<title>Chibi World — Play, Create & Explore</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <button class="brand" data-screen="home"><span class="brand-mark">✿</span><span><b>CHIBI WORLD</b><small>play · create · explore</small></span></button>
+  <div class="wallet"><span>🪙 <b id="coins">0</b></span><span>💎 <b id="gems">0</b></span></div>
+  <button class="icon-btn" id="soundBtn" aria-label="Sound">🔊</button>
+</header>
+<section class="progress-strip"><div class="level-pill">LV <b id="level">1</b></div><div class="xp-track"><div id="xpFill"></div></div><small id="xpText">0 / 100 XP</small></section>
+<main id="main">
+<section class="screen active" id="screen-home">
+  <div class="hero-banner"><div class="hero-copy"><span class="eyebrow" data-i18n="welcome">WELCOME TO YOUR WORLD</span><h1 data-i18n="homeTitle">Маленький мир<br>больших приключений!</h1><p data-i18n="homeSub">Создай героя, найди друзей и открой волшебные места.</p><button class="primary" data-screen="world" data-i18n="explore">Исследовать мир ✨</button></div><div class="hero-stage"><div class="spark s1">✦</div><div class="spark s2">✧</div><div id="homeAvatar" class="avatar-hero"><span class="avatar-hair">〰</span><span class="avatar-face">◡</span><span class="avatar-body">♡</span></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div></div></div>
+  <div class="section-head"><div><span class="eyebrow">YOUR ADVENTURE</span><h2 data-i18n="continue">Продолжить приключение</h2></div><span class="streak">🔥 <b id="streak">1</b> <small data-i18n="dayStreak">день подряд</small></span></div>
+  <div class="quick-grid">
+    <button class="quick-card pink" data-screen="character"><span>👗</span><b data-i18n="character">Мой персонаж</b><small data-i18n="characterSub">Стиль без границ</small></button>
+    <button class="quick-card lilac" data-screen="games"><span>🎮</span><b data-i18n="miniGames">Мини-игры</b><small data-i18n="gamesSub">Играй и получай награды</small></button>
+    <button class="quick-card mint" data-screen="homeRoom"><span>🏡</span><b data-i18n="myHome">Мой дом</b><small data-i18n="homeSub2">Уютный уголок</small></button>
+    <button class="quick-card peach" data-screen="pets"><span>🐾</span><b data-i18n="pets">Питомцы</b><small data-i18n="petsSub">Новые друзья ждут</small></button>
+  </div>
+  <div class="section-head"><div><span class="eyebrow">TODAY</span><h2 data-i18n="daily">Ежедневные задания</h2></div><button class="text-btn" data-screen="quests" data-i18n="allQuests">Все задания →</button></div>
+  <div id="homeQuests" class="quest-list"></div>
+</section>
+<section class="screen" id="screen-world">
+  <div class="page-heading"><span class="eyebrow">CHIBI WORLD MAP</span><h1 data-i18n="worldTitle">Куда отправимся?</h1><p data-i18n="worldSub">Каждое место хранит маленькое приключение.</p></div>
+  <div class="world-map">
+    <button class="location loc-town unlocked" data-place="town"><span>🏘️</span><b data-i18n="town">Чиби-таун</b><small data-i18n="open">Открыто</small></button>
+    <button class="location loc-park unlocked" data-place="park"><span>🌸</span><b data-i18n="park">Сакура-парк</b><small data-i18n="open">Открыто</small></button>
+    <button class="location loc-forest locked" data-place="forest"><span>🌳</span><b data-i18n="forest">Волшебный лес</b><small>LV 3 🔒</small></button>
+    <button class="location loc-beach locked" data-place="beach"><span>🏖️</span><b data-i18n="beach">Солнечный пляж</b><small>LV 5 🔒</small></button>
+    <button class="location loc-snow locked" data-place="snow"><span>❄️</span><b data-i18n="snow">Снежная деревня</b><small>LV 8 🔒</small></button>
+    <button class="location loc-castle locked" data-place="castle"><span>🏰</span><b data-i18n="castle">Замок фантазий</b><small>LV 12 🔒</small></button>
+  </div>
+  <div class="info-card"><span>🧭</span><div><b data-i18n="mapTip">Совет путешественника</b><p data-i18n="mapTipText">Выполняй задания и повышай уровень, чтобы открывать новые локации.</p></div></div>
+</section>
+<section class="screen" id="screen-character">
+  <div class="page-heading"><span class="eyebrow">CHARACTER STUDIO</span><h1 data-i18n="styleTitle">Создай своего Chibi</h1><p data-i18n="styleSub">Меняй образ, сохраняй любимый стиль.</p></div>
+  <div class="character-layout"><div class="character-preview"><div id="editorAvatar" class="avatar-hero large"><span class="avatar-hair">〰</span><span class="avatar-face">◡</span><span class="avatar-body">♡</span></div><input id="heroName" maxlength="16" value="Sakura" aria-label="Character name"><div class="preview-tag">✨ <span data-i18n="yourHero">Твой герой</span></div></div>
+  <div class="editor-panel"><div class="editor-tabs"><button class="selected" data-tab="hair" data-i18n="hair">Волосы</button><button data-tab="skin" data-i18n="skin">Кожа</button><button data-tab="outfit" data-i18n="outfit">Одежда</button><button data-tab="accessory" data-i18n="accessory">Аксессуары</button><button data-tab="eyes" data-i18n="eyes">Глаза</button></div><div id="editorOptions" class="option-grid"></div><button id="saveCharacter" class="primary full" data-i18n="saveLook">Сохранить образ ✓</button></div></div>
+  <div class="info-card"><span>💡</span><div><b data-i18n="styleTip">Твой стиль — твои правила</b><p data-i18n="styleTipText">Новые причёски и аксессуары можно получить в магазине за монеты.</p></div></div>
+</section>
+<section class="screen" id="screen-games">
+  <div class="page-heading"><span class="eyebrow">PLAY & EARN</span><h1 data-i18n="gamesTitle">Время играть!</h1><p data-i18n="gamesIntro">Играй, улучшай рекорды и собирай награды.</p></div>
+  <div class="games-grid">
+    <button class="game-tile star-game" data-game="stars"><span class="game-art">🌟</span><span class="game-tag">ARCADE</span><b data-i18n="starCatch">Звёздный ловец</b><small data-i18n="starDesc">Лови звёзды, избегай тучек.</small><span class="best" id="best-stars">Рекорд: 0</span><span class="play-chip">PLAY →</span></button>
+    <button class="game-tile memory-game" data-game="memory"><span class="game-art">🃏</span><span class="game-tag">PUZZLE</span><b data-i18n="memory">Пары</b><small data-i18n="memoryDesc">Открой все одинаковые карточки.</small><span class="best" id="best-memory">Рекорд: 0</span><span class="play-chip">PLAY →</span></button>
+    <button class="game-tile jump-game" data-game="jump"><span class="game-art">🐰</span><span class="game-tag">RUNNER</span><b data-i18n="jump">Прыг-скок</b><small data-i18n="jumpDesc">Прыгай через препятствия.</small><span class="best" id="best-jump">Рекорд: 0</span><span class="play-chip">PLAY →</span></button>
+  </div>
+  <div class="info-card"><span>🏆</span><div><b data-i18n="rewardTip">За каждую игру — награда</b><p data-i18n="rewardTipText">Получай монеты и XP за результат. Лучшие рекорды сохраняются.</p></div></div>
+</section>
+<section class="screen" id="screen-play"><div class="game-top"><button class="secondary" id="exitGame">← <span data-i18n="back">Назад</span></button><b id="gameTitle">Game</b><span id="gameScore">0</span></div><div id="gameArea" class="game-area"></div><div id="gameHelp" class="game-help"></div></section>
+<section class="screen" id="screen-homeRoom">
+  <div class="page-heading"><span class="eyebrow">MY HAPPY PLACE</span><h1 data-i18n="roomTitle">Мой уютный дом</h1><p data-i18n="roomSub">Украшай комнаты и создавай своё пространство.</p></div>
+  <div class="room-scene"><div class="room-window">☀️<br>🌷</div><div class="room-shelf">🪴 📚 🧸</div><div id="roomDecor" class="room-decor">🛋️　🧸　🌼</div><div class="room-floor"></div></div>
+  <div class="section-head"><h2 data-i18n="decorate">Украшения</h2><span class="muted" data-i18n="decorOwned">Коллекция дома</span></div><div id="decorShop" class="shop-grid"></div>
+</section>
+<section class="screen" id="screen-pets">
+  <div class="page-heading"><span class="eyebrow">TINY FRIENDS</span><h1 data-i18n="petTitle">Мои питомцы</h1><p data-i18n="petSub">Заботься о друзьях — они подарят тебе радость.</p></div>
+  <div id="petCards" class="pet-grid"></div><div class="info-card"><span>❤️</span><div><b data-i18n="petCare">Забота каждый день</b><p data-i18n="petCareText">Нажми «Покормить», чтобы поднять настроение питомцу. Забота приносит XP.</p></div></div>
+</section>
+<section class="screen" id="screen-shop">
+  <div class="page-heading"><span class="eyebrow">CHIBI MARKET</span><h1 data-i18n="shopTitle">Магазин чудес</h1><p data-i18n="shopSub">Маленькие радости для твоего мира.</p></div><div id="shopItems" class="shop-grid"></div>
+</section>
+<section class="screen" id="screen-quests">
+  <div class="page-heading"><span class="eyebrow">DAILY & WEEKLY</span><h1 data-i18n="questTitle">Твои задания</h1><p data-i18n="questSub">Каждый маленький шаг — большое приключение.</p></div><div id="allQuests" class="quest-list"></div><div class="achievement-card"><span>🏅</span><div><b data-i18n="achievements">Достижения</b><p id="achievementText">0 / 8 unlocked</p></div></div>
+</section>
+<section class="screen" id="screen-collection">
+  <div class="page-heading"><span class="eyebrow">YOUR TREASURE</span><h1 data-i18n="collectionTitle">Моя коллекция</h1><p data-i18n="collectionSub">Всё, что ты уже собрал(а).</p></div><div id="collectionItems" class="collection-grid"></div>
+</section>
+<section class="screen" id="screen-settings">
+  <div class="page-heading"><span class="eyebrow">MAKE IT YOURS</span><h1 data-i18n="settingsTitle">Настройки</h1></div>
+  <div class="settings-card"><label data-i18n="language">Язык</label><select id="language"><option value="ru">Русский</option><option value="de">Deutsch</option><option value="en">English</option></select><label data-i18n="sound">Звук</label><button class="secondary" id="soundToggle">🔊 <span data-i18n="soundOn">Включён</span></button><label data-i18n="parental">Родительские настройки</label><p class="muted" data-i18n="parentalText">Игра без чата, покупок за реальные деньги и внешних ссылок. Прогресс хранится на устройстве.</p><button class="secondary" id="exportSave" data-i18n="export">Экспорт сохранения</button><button class="secondary danger" id="resetSave" data-i18n="reset">Сбросить прогресс</button></div>
+</section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-item active" data-screen="home"><span>🏠</span><small data-i18n="navHome">Домой</small></button>
+<button class="nav-item" data-screen="world"><span>🗺️</span><small data-i18n="navWorld">Мир</small></button>
+<button class="nav-item" data-screen="games"><span>🎮</span><small data-i18n="navGames">Игры</small></button>
+<button class="nav-item" data-screen="shop"><span>🛍️</span><small data-i18n="navShop">Магазин</small></button>
+<button class="nav-item" data-screen="settings"><span>⚙️</span><small data-i18n="navSettings">Ещё</small></button>
+</nav>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="game.js"></script>
+</body></html>

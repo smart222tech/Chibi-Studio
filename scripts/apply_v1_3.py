@@ -3,6 +3,9 @@ import sys
 root=Path(sys.argv[1])
 p=root/'app/src/main/assets/game/app.js'
 s=p.read_text()
+if 'const TRACKS=[' in s and 'function openSettings()' in s:
+    print('Chibi Studio 1.3 already applied; keeping current source')
+    sys.exit(0)
 s=s.replace("  if (typeof s.sound !== 'boolean') s.sound = true;\n  return s;", "  if (typeof s.sound !== 'boolean') s.sound = true;\n  if (typeof s.music !== 'boolean') s.music = false;\n  if (!Number.isInteger(s.musicTrack) || s.musicTrack < 0 || s.musicTrack > 9) s.musicTrack = 0;\n  return s;")
 start=s.index('// ---------- звук ----------')
 end=s.index('// ---------- окна ----------')

@@ -6,6 +6,7 @@ on:
     paths:
       - "Chibi_Studio_NEXT.zip"
       - ".github/workflows/build-apk.yml"
+      - "scripts/apply_v1_3.py"
 
 permissions:
   contents: write

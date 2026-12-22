@@ -9,6 +9,7 @@ on:
       - "scripts/apply_v1_3.py"
       - "scripts/apply_v1_4.py"
       - "scripts/apply_v1_5.py"
+      - "scripts/apply_v1_5b.py"
 
 permissions:
   contents: write
@@ -60,6 +61,13 @@ jobs:
           grep -q 'CHIBI_ARCADE_PACK_15' app/src/main/assets/game/games.js
           grep -q 'versionName = "1.5"' app/build.gradle.kts
           test "$(grep -o 'data-game=' app/src/main/assets/game/index.html | wc -l)" -ge 10
+
+      - name: Apply Chibi Studio 1.5 arcade translations
+        run: |
+          python scripts/apply_v1_5b.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_ARCADE_TRANSLATIONS_15' app/src/main/assets/game/i18n.js
 
       - name: Persist updated Android project archive
         run: |

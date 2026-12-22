@@ -3,9 +3,6 @@ import sys
 root=Path(sys.argv[1])
 game=root/'app/src/main/assets/game'
 p=game/'i18n.js'
-if p.exists() and 'CHIBI_I18N_14' in p.read_text():
-    print('Chibi Studio 1.4 localization already applied')
-    raise SystemExit(0)
 js=r"""/* CHIBI_I18N_14 — offline EN/DE/RU/UA localization */
 'use strict';
 if(!S.language) S.language='en';
@@ -26,7 +23,7 @@ const WORDS={
 'Открывается в Гаче ✨':['Unlock it in Gacha ✨','Schalte es in Gacha frei ✨','Открывается в Гаче ✨','Відкрий у Ґачі ✨'],'Без имени':['Unnamed','Ohne Namen','Без имени','Без імені'],'На сцене максимум 6 героев':['The stage can hold up to 6 characters','Auf die Bühne passen maximal 6 Figuren','На сцене максимум 6 героев','На сцені може бути до 6 персонажів'],
 'Сначала нажми на героя на сцене':['Select a character on the stage first','Wähle zuerst eine Figur auf der Bühne','Сначала нажми на героя на сцене','Спочатку вибери персонажа на сцені'],'Убрать':['Remove','Entfernen','Убрать','Прибрати'],'Готово':['Done','Fertig','Готово','Готово'],'Выбери фон':['Choose a background','Hintergrund auswählen','Выбери фон','Обери тло'],'Картинка сохранена':['Image saved','Bild gespeichert','Картинка сохранена','Зображення збережено'],'Не получилось сохранить':['Could not save','Speichern fehlgeschlagen','Не получилось сохранить','Не вдалося зберегти']
 };
-function loc(s){const i=({en:0,de:1,ru:2,uk:3})[S.language]??0;const t=s.trim();if(WORDS[t])return s.replace(t,WORDS[t][i]);for(const k of Object.keys(WORDS))if(t.startsWith(k)&&WORDS[k][i]!==k)return s.replace(k,WORDS[k][i]);return s;}
+function loc(s){const i=({en:0,de:1,ru:2,uk:3})[S.language]??0;const t=s.trim();let key=WORDS[t]?t:Object.keys(WORDS).find(k=>t.startsWith(WORDS[k][0])||t.startsWith(WORDS[k][1])||t.startsWith(WORDS[k][2])||t.startsWith(WORDS[k][3]));if(!key)key=Object.keys(WORDS).find(k=>t.startsWith(k));if(!key)return s;const variants=WORDS[key],from=variants.find(v=>t.startsWith(v));if(!from)return s;return s.replace(from,variants[i]);}
 function translate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=loc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{let v=e.getAttribute(a);if(v)e.setAttribute(a,loc(v));}));}
 function setLanguage(v){if(!LANGS[v])return;S.language=v;save();document.documentElement.lang=v==='uk'?'uk':v;translate(document.body);if(typeof go==='function')go(screen);}
 const observer=new MutationObserver(rs=>rs.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===3){let v=loc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}else if(n.nodeType===1)translate(n);})));

@@ -14,6 +14,7 @@ on:
       - "scripts/apply_v1_7.py"
       - "scripts/apply_v1_7b.py"
       - "scripts/apply_v1_7c.py"
+      - "scripts/apply_v1_8.py.gz.b64"
 
 permissions:
   contents: write
@@ -102,6 +103,19 @@ jobs:
           for file in app/src/main/assets/game/*.js; do node --check "$file"; done
           grep -q 'CHIBI_LEVEL_TRANSLATIONS_17' app/src/main/assets/game/i18n.js
 
+      - name: Apply Chibi Studio 1.8 localization and interface update
+        run: |
+          base64 -d scripts/apply_v1_8.py.gz.b64 | gzip -dc > "$RUNNER_TEMP/apply_v1_8.py"
+          python "$RUNNER_TEMP/apply_v1_8.py" "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_COMPLETE_TRANSLATIONS_18' app/src/main/assets/game/i18n.js
+          grep -q "name:'Crystal Lagoon'" app/src/main/assets/game/app.js
+          grep -q 'id="musicDock"' app/src/main/assets/game/index.html
+          grep -q 'id="playBack"' app/src/main/assets/game/index.html
+          test "$(grep -o '<script src="i18n.js"></script>' app/src/main/assets/game/index.html | wc -l)" -eq 1
+          grep -q 'versionName = "1.8"' app/build.gradle.kts
+
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"
@@ -114,7 +128,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v1.7"
+            git commit -m "Update Chibi Studio project to v1.8"
             git push
           fi
 

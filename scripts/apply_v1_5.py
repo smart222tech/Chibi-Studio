@@ -20,7 +20,8 @@ arc=r"""
     let time=seconds,score=0,ended=false,particles=[],combo=0,shake=0,api;
     const finishNow=()=>{if(ended)return;ended=true;finish(kind,score,Math.max(3,Math.floor(score/2)+combo));};
     const burst=(x,y,color='#fff',n=9)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=70+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.55+Math.random()*.5,color,r:4+Math.random()*7});}};
-    let hudUpdate;\n    const add=(n,x=W/2,y=H/2)=>{score=Math.max(0,score+n);combo=n>0?combo+1:0;burst(x,y,n>0?'#fff1a8':'#ff829c',n>0?12:7);if(n>0)sfx.coin();else{sfx.hit();shake=.2;}if(hudUpdate)hudUpdate();};
+    let hudUpdate;
+    const add=(n,x=W/2,y=H/2)=>{score=Math.max(0,score+n);combo=n>0?combo+1:0;burst(x,y,n>0?'#fff1a8':'#ff829c',n>0?12:7);if(n>0)sfx.coin();else{sfx.hit();shake=.2;}if(hudUpdate)hudUpdate();};
     const paintParticles=dt=>{for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;if(p.t<=0)particles.splice(i,1);else{ctx.globalAlpha=Math.min(1,p.t*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;};
     hudUpdate=()=>{hud.innerHTML='<span>✨ '+score+'</span><span>⏱ '+Math.ceil(time)+'s</span><span>🔥 x'+Math.max(1,combo)+'</span>';};
     hudUpdate();

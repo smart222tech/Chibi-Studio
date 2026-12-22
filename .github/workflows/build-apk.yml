@@ -15,6 +15,7 @@ on:
       - "scripts/apply_v1_7b.py"
       - "scripts/apply_v1_7c.py"
       - "scripts/apply_v1_8.py"
+      - "scripts/apply_v2_0.py"
 
 permissions:
   contents: write
@@ -119,6 +120,20 @@ jobs:
           test "$(grep -o '<script src="i18n.js"></script>' app/src/main/assets/game/index.html | wc -l)" -eq 1
           grep -q 'versionName = "1.9"' app/build.gradle.kts
 
+      - name: Apply Chibi Studio 2.0 pet companions and localization
+        run: |
+          python scripts/apply_v2_0.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_PET_COMPANIONS_20' app/src/main/assets/game/app.js
+          grep -q 'CHIBI_PET_TRANSLATIONS_20' app/src/main/assets/game/i18n.js
+          grep -q 'CHIBI_I18N_INITIAL_APPLY_20' app/src/main/assets/game/i18n.js
+          grep -q 'CHIBI_PET_STYLE_20' app/src/main/assets/game/style.css
+          grep -q 'id="pets"' app/src/main/assets/game/index.html
+          grep -q 'id="homePet"' app/src/main/assets/game/index.html
+          grep -q 'id="settingsMusicTrack"' app/src/main/assets/game/app.js
+          grep -q 'versionName = "2.0"' app/build.gradle.kts
+
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"
@@ -131,7 +146,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v1.9"
+            git commit -m "Update Chibi Studio project to v2.0"
             git push
           fi
 

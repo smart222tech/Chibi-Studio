@@ -4,7 +4,7 @@ root=Path(sys.argv[1])
 game=root/'app/src/main/assets/game'
 app=game/'app.js'
 s=app.read_text()
-if 'CHIBI_DAILY_MISSIONS_16' in s:
+if 'CHIBI_DAILY_MISSIONS_16' in s and 'CHIBI_DAILY_TRANSLATIONS_16' in (game/'i18n.js').read_text():
     print('Daily missions 1.6 already applied')
     raise SystemExit(0)
 s=s.replace("function renderGames() {\n  ['stars', 'jump', 'memory', 'bubbles', 'mole', 'color', 'dodge', 'rhythm', 'simon', 'basket'].forEach(g => { $('#best-' + g).textContent = S.best[g] ? 'Рекорд: ' + S.best[g] : 'Рекорда пока нет'; });\n}",

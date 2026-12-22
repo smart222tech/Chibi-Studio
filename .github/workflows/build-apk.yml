@@ -8,6 +8,7 @@ on:
       - ".github/workflows/build-apk.yml"
       - "scripts/apply_v1_3.py"
       - "scripts/apply_v1_4.py"
+      - "scripts/apply_v1_5.py"
 
 permissions:
   contents: write
@@ -53,6 +54,15 @@ jobs:
           test -f app/src/main/assets/game/i18n.js
           grep -q 'versionName = "1.4"' app/build.gradle.kts
 
+      - name: Apply Chibi Studio 1.5 arcade pack
+        run: |
+          python scripts/apply_v1_5.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_ARCADE_PACK_15' app/src/main/assets/game/games.js
+          grep -q 'versionName = "1.5"' app/build.gradle.kts
+          test "$(grep -o 'data-game=' app/src/main/assets/game/index.html | wc -l)" -ge 10
+
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"
@@ -65,7 +75,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v1.4"
+            git commit -m "Update Chibi Studio project to v1.5"
             git push
           fi
 

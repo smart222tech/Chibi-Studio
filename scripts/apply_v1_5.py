@@ -17,7 +17,7 @@ arc=r"""
   sfx.hit=()=>{tone(180,.13,'sawtooth',.045);tone(110,.2,'triangle',.03,.05);};
   sfx.magic=()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.22,'triangle',.035,i*.055));
   function arcadeBase(kind,img,drawWorld,updateWorld,inputWorld,finishScore,seconds=45){
-    let time=seconds,score=0,ended=false,particles=[],combo=0,shake=0;
+    let time=seconds,score=0,ended=false,particles=[],combo=0,shake=0,api;
     const finishNow=()=>{if(ended)return;ended=true;finish(kind,score,Math.max(3,Math.floor(score/2)+combo));};
     const burst=(x,y,color='#fff',n=9)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=70+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.55+Math.random()*.5,color,r:4+Math.random()*7});}};
     const add=(n,x=W/2,y=H/2)=>{score=Math.max(0,score+n);combo=n>0?combo+1:0;burst(x,y,n>0?'#fff1a8':'#ff829c',n>0?12:7);if(n>0)sfx.coin();else{sfx.hit();shake=.2;}};
@@ -28,8 +28,9 @@ arc=r"""
       pointerdown(p){inputWorld(p);},
       pointermove(p){if(inputWorld.move)inputWorld.move(p);},
       update(dt){if(ended)return;time-=dt;updateWorld(dt,{add,burst,get score(){return score;},set score(v){score=v;},get time(){return time;},finish:finishNow});for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt;if(p.t<=0)particles.splice(i,1);}shake=Math.max(0,shake-dt);if(Math.floor(time)!==Math.floor(time+dt))hudUpdate();if(time<=0)finishNow();},
-      draw(){ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake*30,(Math.random()-.5)*shake*30);drawWorld({score,time,combo,img,add,burst});paintParticles(0);ctx.restore();for(const p of particles){ctx.globalAlpha=Math.min(1,p.t*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;}
+      draw(){ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake*30,(Math.random()-.5)*shake*30);drawWorld({score,time,combo,img,add,burst});ctx.restore();for(const p of particles){ctx.globalAlpha=Math.min(1,p.t*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;}
     };
+    return api;
   }
   function bubblesGame(img){
     const bubbles=[];let spawn=0,miss=0;

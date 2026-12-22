@@ -67,11 +67,11 @@ arc=r"""
     var apiHolder={api:null};
   }
   function simonGame(img){
-    const pads=[{x:430,y:260,c:'#ff709c',e:'🌸'},{x:850,y:260,c:'#65caff',e:'💎'},{x:430,y:520,c:'#9b83ff',e:'⭐'},{x:850,y:520,c:'#ffc65c',e:'🍯'}];let seq=[],input=[],show=1.2,idx=0,flash=-1,flashT=0,round=0,started=false,api;
-    function addRound(){seq.push(Math.floor(Math.random()*4));input=[];idx=0;show=.7;started=false;}
+    const pads=[{x:430,y:260,c:'#ff709c',e:'🌸'},{x:850,y:260,c:'#65caff',e:'💎'},{x:430,y:520,c:'#9b83ff',e:'⭐'},{x:850,y:520,c:'#ffc65c',e:'🍯'}];let seq=[],input=[],show=1.2,flash=-1,flashT=0,game;
+    function addRound(){seq.push(Math.floor(Math.random()*4));input=[];show=.85;flash=-1;}
     addRound();
-    return arcadeBase('simon',img,({score})=>{ctx.fillStyle='#29234f';ctx.fillRect(0,0,W,H);pads.forEach((p,i)=>{ctx.fillStyle=p.c;ctx.globalAlpha=i===flash?.95:.58;ctx.beginPath();ctx.roundRect(p.x-145,p.y-105,290,210,35);ctx.fill();ctx.globalAlpha=1;ctx.font='90px sans-serif';ctx.textAlign='center';ctx.fillText(p.e,p.x,p.y+28);});ctx.fillStyle='#fff';ctx.font='bold 38px sans-serif';ctx.fillText('REMEMBER THE MAGIC!',W/2,90);ctx.font='28px sans-serif';ctx.fillText('Round '+(seq.length),W/2,680);},(dt)=>{if(show>0){show-=dt;if(show<=0){started=true;flash=-1;}}if(!started)return;flashT-=dt;if(flashT<=0){flash=-1;}},p=>{if(!started)return;const i=pads.findIndex(q=>Math.abs(p.x-q.x)<145&&Math.abs(p.y-q.y)<105);if(i<0)return;flash=i;flashT=.18;if(seq[input.length]===i){input.push(i);sfx.tap();if(input.length===seq.length){round++;if(window.__simonAward)window.__simonAward();setTimeout(()=>{if(window.__simonNext)window.__simonNext();},380);}}else{if(window.__simonFail)window.__simonFail();}},45);
-    window.__simonNext=()=>{if(api)api.add(seq.length*2,W/2,350);addRound();};window.__simonAward=()=>{};window.__simonFail=()=>{if(api)api.finish();else sfx.bad();};
+    game=arcadeBase('simon',img,({score})=>{ctx.fillStyle='#29234f';ctx.fillRect(0,0,W,H);pads.forEach((p,i)=>{ctx.fillStyle=p.c;ctx.globalAlpha=i===flash?.98:.58;ctx.beginPath();ctx.roundRect(p.x-145,p.y-105,290,210,35);ctx.fill();ctx.globalAlpha=1;ctx.font='90px sans-serif';ctx.textAlign='center';ctx.fillText(p.e,p.x,p.y+28);});ctx.fillStyle='#fff';ctx.font='bold 38px sans-serif';ctx.fillText('REMEMBER THE MAGIC!',W/2,90);ctx.font='28px sans-serif';ctx.fillText('Round '+seq.length,W/2,680);},dt=>{if(show>0){show-=dt;if(show<=0)flash=-1;}flashT-=dt;if(flashT<=0)flash=-1;},p=>{if(show>0)return;const i=pads.findIndex(q=>Math.abs(p.x-q.x)<145&&Math.abs(p.y-q.y)<105);if(i<0)return;flash=i;flashT=.2;if(seq[input.length]===i){input.push(i);sfx.tap();if(input.length===seq.length){game.add(seq.length*2,W/2,350);sfx.perfect();setTimeout(()=>{if(!running)return;addRound();},420);}}else{sfx.bad();game.finish();}},45);
+    return game;
   }
   function basketGame(img){
     let x=W/2,fruits=[],spawn=0,caught=0,miss=0;

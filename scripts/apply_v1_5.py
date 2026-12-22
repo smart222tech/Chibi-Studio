@@ -114,15 +114,19 @@ idx.write_text(h)
 app=game/'app.js'
 a=app.read_text().replace("['stars', 'jump', 'memory'].forEach(g =>", "['stars', 'jump', 'memory', 'bubbles', 'mole', 'color', 'dodge', 'rhythm', 'simon', 'basket'].forEach(g =>")
 app.write_text(a)
-# Game cards responsive grid
+# Responsive ten-game gallery overrides
 css=game/'style.css'
-c=css.read_text()
-c=c.replace('#games { align-items: center; justify-content: center; }\\n.game-cards { display: flex; gap: 3vw; }', '#games { align-items: flex-start; justify-content: flex-start; overflow-y:auto; }\\n.game-cards { width:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.4vw; padding:1.5vh 1.5vw; }')
-c=c.replace('.gcard { width: 27vw; height: 70vh;', '.gcard { width:100%; min-width:0; height:36vh;')
-c=c.replace('.gcard b { font-size: 5vh; } .gcard small { font-size: 3vh;', '.gcard b { font-size: 3.2vh; } .gcard small { font-size: 2.1vh;')
-c=c.replace('.gicon { font-size: 14vh; }', '.gicon { font-size: 8vh; }')
-c=c.replace('.g1 { background:', '.g10 { background:linear-gradient(#ffb36b,#ff6f91); } .g9 { background:linear-gradient(#9b83ff,#5346a7); } .g8 { background:linear-gradient(#ff75a7,#b46bff); } .g7 { background:linear-gradient(#252b68,#8a6acb); } .g6 { background:linear-gradient(#58c9ff,#a77bff); } .g5 { background:linear-gradient(#5bd5a5,#58a6d9); } .g4 { background:linear-gradient(#83d9ff,#688be8); }\\n.g1 { background:')
-css.write_text(c)
+css.write_text(css.read_text()+"""
+#games{align-items:flex-start;justify-content:flex-start;overflow-y:auto}
+.game-cards{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vw;padding:1.5vh 1.5vw}
+.gcard{width:100%;min-width:0;height:36vh;padding:2vh 1vw;gap:1vh}
+.gcard b{font-size:3.2vh}.gcard small{font-size:2.1vh}.gicon{font-size:8vh}
+.g4{background:linear-gradient(#83d9ff,#688be8)}.g5{background:linear-gradient(#5bd5a5,#58a6d9)}
+.g6{background:linear-gradient(#58c9ff,#a77bff)}.g7{background:linear-gradient(#252b68,#8a6acb)}
+.g8{background:linear-gradient(#ff75a7,#b46bff)}.g9{background:linear-gradient(#9b83ff,#5346a7)}
+.g10{background:linear-gradient(#ffb36b,#ff6f91)}
+@media(max-height:500px){.gcard{height:42vh}.gcard b{font-size:2.8vh}.gcard small{font-size:1.9vh}}
+""")
 # Bump version.
 b=root/'app/build.gradle.kts'
 bs=b.read_text().replace('versionCode = 5','versionCode = 6').replace('versionName = "1.4"','versionName = "1.5"')

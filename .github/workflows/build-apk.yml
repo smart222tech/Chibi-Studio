@@ -34,6 +34,22 @@ jobs:
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
 
+      - name: Audit current game source for next update
+        working-directory: ${{ runner.temp }}/chibi/ChibiStudio
+        run: |
+          echo "=== PROJECT FILES ==="
+          find app/src/main -maxdepth 7 -type f | sort
+          echo "=== GAME ASSET FILES ==="
+          find app/src/main/assets/game -maxdepth 2 -type f -printf '%p (%s bytes)\\n' | sort
+          echo "=== SOUND AND LANGUAGE HOOKS ==="
+          grep -RniE "function beep|const beep|AudioContext|btnSound|sound|music|locale|language|мини|игр|настрой|назад" app/src/main/assets/game app/src/main/res app/src/main/AndroidManifest.xml || true
+          echo "=== GAME JS ENTRY POINTS ==="
+          for file in app/src/main/assets/game/app.js app/src/main/assets/game/games.js app/src/main/assets/game/parts.js; do
+            if [ -f "$file" ]; then echo "--- $file ---"; sed -n '1,260p' "$file"; fi
+          done
+          echo "=== ANDROID APP LABEL / VERSION ==="
+          grep -RniE "app_name|versionCode|versionName|screenOrientation|applicationId" app/src/main/res app/src/main/AndroidManifest.xml app/build.gradle.kts || true
+
       - name: Check JavaScript syntax
         working-directory: ${{ runner.temp }}/chibi/ChibiStudio
         run: |

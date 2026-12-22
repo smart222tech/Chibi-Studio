@@ -126,3 +126,111 @@ style=r"""
 if 'Chibi Studio 1.8' not in c:css.write_text(c+'\n'+style)
 p=root/'app/build.gradle.kts'; p.write_text(p.read_text().replace('versionCode = 8','versionCode = 9').replace('versionName = "1.7"','versionName = "1.8"'))
 print('Applied Chibi Studio 1.8')
+
+
+# Chibi Studio 1.9 — Adventure mode.
+idx=game/'index.html'; h=idx.read_text()
+if 'id="story"' not in h:
+ h=h.replace('    <button class="big b4" data-go="gacha"><span>✨</span>Гача</button>','    <button class="big b4" data-go="gacha"><span>✨</span>Гача</button>\n    <button class="big b5" data-go="story"><span>🗺️</span>Adventure</button>')
+ h=h.replace('</section>\n<section id="play" class="screen">','</section>\n<section id="story" class="screen"><div id="storyMap"></div></section>\n<section id="play" class="screen">')
+idx.write_text(h)
+
+app=game/'app.js'; s=app.read_text()
+if 'CHIBI_ADVENTURE_MODE_19' not in s:
+ s=s.replace("  if (!Number.isInteger(s.musicTrack) || s.musicTrack < 0 || s.musicTrack > 14) s.musicTrack = 0;","  if (!Number.isInteger(s.musicTrack) || s.musicTrack < 0 || s.musicTrack > 14) s.musicTrack = 0;\n  if (!s.story || !Array.isArray(s.story.completed)) s.story = { completed: [], active: null };\n  if (!('active' in s.story)) s.story.active = null;")
+ s=s.replace("let screen = 'home';\nconst TITLES = { home: 'Чиби Студия', create: 'Персонаж', studio: 'Студия', games: 'Мини-игры', gacha: 'Гача', play: '' };", """let screen = 'home';
+const TITLES = { home: 'Чиби Студия', create: 'Персонаж', studio: 'Студия', games: 'Мини-игры', gacha: 'Гача', story: 'Adventure', play: '' };
+/* CHIBI_ADVENTURE_MODE_19 */
+const STORY_WORLDS=[
+{id:'meadow',name:'Star Meadow',emoji:'🌸',desc:'Help the tiny star spirits restore the garden.',quests:[
+{id:'meadow1',title:'Catch the fallen stars',game:'stars',gameName:'Starfall',target:12,unit:'points',reward:30,emoji:'⭐'},
+{id:'meadow2',title:'Bubble garden',game:'bubbles',gameName:'Bubble Pop',target:15,unit:'points',reward:35,emoji:'🫧'},
+{id:'meadow3',title:'Meet the little friends',game:'mole',gameName:'Cute Friends',target:12,unit:'points',reward:40,emoji:'🐹'}]},
+{id:'lagoon',name:'Crystal Lagoon',emoji:'🪷',desc:'Find the crystal key hidden beneath the waves.',quests:[
+{id:'lagoon1',title:'Colorful coral',game:'color',gameName:'Color Quest',target:12,unit:'points',reward:45,emoji:'🎨'},
+{id:'lagoon2',title:'Dodge the comets',game:'dodge',gameName:'Space Dash',target:12,unit:'points',reward:50,emoji:'☄️'},
+{id:'lagoon3',title:'Remember the pearls',game:'simon',gameName:'Magic Memory',target:10,unit:'points',reward:55,emoji:'🔮'}]},
+{id:'sky',name:'Cloud Kingdom',emoji:'☁️',desc:'Reach the sky castle and awaken its music.',quests:[
+{id:'sky1',title:'Jump to the clouds',game:'jump',gameName:'Hop & Run',target:18,unit:'meters',reward:60,emoji:'🏃'},
+{id:'sky2',title:'Dance with the stars',game:'rhythm',gameName:'Beat Star',target:18,unit:'points',reward:65,emoji:'🎵'},
+{id:'sky3',title:'Fruit festival',game:'basket',gameName:'Fruit Rain',target:18,unit:'points',reward:75,emoji:'🍓'}]}
+];
+function storyCompleted(id){return S.story.completed.includes(id);}
+function storyWorldOpen(i){return i===0||STORY_WORLDS.slice(0,i).every(w=>w.quests.every(q=>storyCompleted(q.id)));}
+function storyQuestOpen(wi,qi){const w=STORY_WORLDS[wi];return storyWorldOpen(wi)&&(qi===0||w.quests.slice(0,qi).every(q=>storyCompleted(q.id)));}
+function renderStory(){
+ const done=S.story.completed.length,total=9;
+ $('#storyMap').innerHTML='<div class="story-head"><div><b>✨ Story Journey</b><small>Explore magical worlds, complete quests and earn bonus coins.</small></div><strong>🏆 '+done+' / '+total+'</strong></div><div class="story-progress"><i style="width:'+(done/total*100)+'%"></i></div><div class="story-worlds">'+STORY_WORLDS.map((w,wi)=>{const open=storyWorldOpen(wi),wc=w.quests.filter(q=>storyCompleted(q.id)).length;return '<article class="story-world '+(open?'':'locked')+'" style="--world:'+['#ffb3d3','#85d8ef','#b4a1ff'][wi]+'"><div class="world-top"><span>'+w.emoji+'</span><div><b>'+w.name+'</b><small>'+w.desc+'</small></div><strong>'+(open?wc+'/3':'🔒')+'</strong></div><div class="story-quests">'+w.quests.map((q,qi)=>{const complete=storyCompleted(q.id),available=storyQuestOpen(wi,qi);return '<button class="story-quest '+(complete?'complete':available?'available':'locked')+'" data-quest="'+q.id+'" '+(available&&!complete?'':'disabled')+'><span class="quest-icon">'+(complete?'🌟':available?q.emoji:'🔒')+'</span><span class="quest-copy"><b>'+(qi+1)+'. '+q.title+'</b><small>'+(complete?'Quest completed':available?'Play '+q.gameName+' · reach '+q.target+' '+q.unit:'Complete the previous quest first')+'</small></span><strong>'+(complete?'✓':'+'+q.reward+' 🪙')+'</strong></button>';}).join('')+'</div></article>';}).join('')+'</div>';
+ $$('#storyMap [data-quest]').forEach(b=>b.onclick=()=>{const q=STORY_WORLDS.flatMap(w=>w.quests).find(x=>x.id===b.dataset.quest);if(!q||!b.classList.contains('available'))return;S.story.active=q.id;save();sfx.select();go('play');window.startGame(q.game);});
+}
+""")
+ s=s.replace("({ home: renderHome, create: renderCreate, studio: renderStudio, games: renderGames, gacha: renderGacha }[name] || (() => {}))();","({ home: renderHome, create: renderCreate, studio: renderStudio, games: renderGames, gacha: renderGacha, story: renderStory }[name] || (() => {}))();")
+ s=s.replace("  save();if(screen==='games')renderGames();\n};","""  const active=S.story&&S.story.active;
+  if(active){const q=STORY_WORLDS.flatMap(w=>w.quests).find(x=>x.id===active);if(q&&q.game===name){if(score>=q.target&&!storyCompleted(q.id)){S.story.completed.push(q.id);S.coins=(S.coins||0)+q.reward;$('#coinsN').textContent=S.coins;window.__storyResult={completed:true,title:q.title,reward:q.reward};}else{window.__storyResult={completed:false,title:q.title,target:q.target,unit:q.unit};}S.story.active=null;}}
+  save();if(screen==='games')renderGames();
+};""")
+ s=s.replace("if (screen === 'play' && name !== 'play' && window.stopGame) window.stopGame();","if (screen === 'play' && name !== 'play' && window.stopGame) { window.stopGame(); if(S.story)S.story.active=null; save(); }")
+app.write_text(s)
+
+# Prevent repeated completion callbacks from multiplying XP, achievements and daily progress.
+games=game/'games.js'; g=games.read_text()
+line="    if (window.recordGameResult) window.recordGameResult(name, score, coins);\n"
+if g.count(line)>1:
+ first=g.find(line); pos=first+len(line)
+ while g.startswith(line,pos): g=g[:pos]+g[pos+len(line):]
+if 'CHIBI_STORY_RESULT_19' not in g:
+ start=g.index(line)
+ end=g.index("\n    document.getElementById('gMenu')",start)
+ replacement="""    if (window.recordGameResult) window.recordGameResult(name, score, coins);
+    const storyResult=window.__storyResult;window.__storyResult=null;
+    addCoins(coins); save(); if (coins > 0) sfx.coin();
+    const storyLine=storyResult?(storyResult.completed?'<p class="story-win">🌟 Quest complete: <b>'+storyResult.title+'</b><br>Bonus: +'+storyResult.reward+' 🪙</p>':'<p class="story-hint">📖 '+storyResult.title+': reach '+storyResult.target+' '+storyResult.unit+' to complete this quest.</p>'):'';
+    modal('<h2>'+(rec && score > 0 ? '🏆 Новый рекорд!' : 'Игра окончена')+'</h2>'+storyLine+'<p>Очки: <b>'+score+'</b></p><p>Рекорд: '+S.best[name]+'</p><p>Монеты: <b>+'+coins+' 🪙</b></p><div class="row"><button class="pill" id="gMenu">🏠 Меню</button><button class="pill hot" id="gAgain">↻ Ещё раз</button></div>');
+"""
+ g=g[:start]+replacement+g[end:]
+ g=g.replace("CHIBI_STORY_RESULT_19","CHIBI_STORY_RESULT_19")
+ # Mark the exact once-only story-result patch.
+ g=g.replace("const storyResult=window.__storyResult;", "/* CHIBI_STORY_RESULT_19 */\n    const storyResult=window.__storyResult;")
+games.write_text(g)
+
+i18n=game/'i18n.js'; t=i18n.read_text()
+if 'CHIBI_ADVENTURE_TRANSLATIONS_19' not in t:
+ t += r"""
+/* CHIBI_ADVENTURE_TRANSLATIONS_19 */
+Object.assign(WORDS,{
+'Adventure':['Adventure','Abenteuer','Приключение','Пригода'],'Story Journey':['Story Journey','Geschichtenreise','Сюжетное путешествие','Сюжетна подорож'],
+'Explore magical worlds, complete quests and earn bonus coins.':['Explore magical worlds, complete quests and earn bonus coins.','Erkunde magische Welten, erfülle Quests und verdiene Bonusmünzen.','Исследуй волшебные миры, выполняй задания и получай бонусные монеты.','Досліджуй чарівні світи, виконуй завдання й отримуй бонусні монети.'],
+'Star Meadow':['Star Meadow','Sternenwiese','Звёздный луг','Зоряний луг'],'Help the tiny star spirits restore the garden.':['Help the tiny star spirits restore the garden.','Hilf den kleinen Sternengeistern, den Garten wiederherzustellen.','Помоги маленьким звёздным духам восстановить сад.','Допоможи маленьким зоряним духам відновити сад.'],
+'Catch the fallen stars':['Catch the fallen stars','Fange die gefallenen Sterne','Поймай упавшие звёзды','Спіймай зорі, що впали'],'Bubble garden':['Bubble garden','Blasengarten','Сад пузырей','Сад бульбашок'],'Meet the little friends':['Meet the little friends','Triff die kleinen Freunde','Познакомься с малышами','Познайомся з малюками'],
+'Crystal Lagoon':['Crystal Lagoon','Kristalllagune','Хрустальная лагуна','Кришталева лагуна'],'Find the crystal key hidden beneath the waves.':['Find the crystal key hidden beneath the waves.','Finde den Kristallschlüssel unter den Wellen.','Найди хрустальный ключ, спрятанный под волнами.','Знайди кришталевий ключ, захований під хвилями.'],
+'Colorful coral':['Colorful coral','Bunte Korallen','Разноцветные кораллы','Різнокольорові корали'],'Dodge the comets':['Dodge the comets','Weiche den Kometen aus','Уклоняйся от комет','Ухиляйся від комет'],'Remember the pearls':['Remember the pearls','Merke dir die Perlen','Запомни жемчужины','Запам’ятай перлини'],
+'Cloud Kingdom':['Cloud Kingdom','Wolkenkönigreich','Облачное королевство','Хмарне королівство'],'Reach the sky castle and awaken its music.':['Reach the sky castle and awaken its music.','Erreiche das Himmelsschloss und erwecke seine Musik.','Доберись до небесного замка и разбуди его музыку.','Дістанься небесного замку й розбуди його музику.'],
+'Jump to the clouds':['Jump to the clouds','Springe zu den Wolken','Прыгни к облакам','Стрибай до хмар'],'Dance with the stars':['Dance with the stars','Tanze mit den Sternen','Танцуй со звёздами','Танцюй із зорями'],'Fruit festival':['Fruit festival','Früchtefest','Фруктовый фестиваль','Фруктовий фестиваль'],
+'Quest completed':['Quest completed','Quest abgeschlossen','Задание выполнено','Завдання виконано'],'Complete the previous quest first':['Complete the previous quest first','Schließe zuerst die vorherige Quest ab','Сначала выполни предыдущее задание','Спочатку виконай попереднє завдання'],
+'Quest complete:':['Quest complete:','Quest abgeschlossen:','Задание выполнено:','Завдання виконано:'],'Starfall':['Starfall','Sternenregen','Звездопад','Зорепад'],'Bubble Pop':['Bubble Pop','Blasen-Pop','Пузырьки','Бульбашки'],'Cute Friends':['Cute Friends','Niedliche Freunde','Милые друзья','Милі друзі'],'Space Dash':['Space Dash','Weltraumflug','Космический рывок','Космічний ривок'],'Magic Memory':['Magic Memory','Magisches Gedächtnis','Волшебная память','Чарівна пам’ять'],'Fruit Rain':['Fruit Rain','Früchteregen','Фруктовый дождь','Фруктовий дощ'],'Hop & Run':['Hop & Run','Hüpf & Lauf','Прыг-скок','Стрибки']
+});
+"""
+i18n.write_text(t)
+
+css=game/'style.css'; c=css.read_text()
+if 'CHIBI_ADVENTURE_STYLE_19' not in c:
+ c += r"""
+/* CHIBI_ADVENTURE_STYLE_19 */
+.b5{background:linear-gradient(145deg,#8bdcf4,#6c8ce8);}
+.home-menu{grid-template-rows:repeat(3,19vh) 8vh}.big{height:19vh}.gift{height:8vh}
+#story{display:block;overflow-y:auto;padding:2vh 2vw 4vh}#storyMap{max-width:1500px;margin:0 auto}
+.story-head{display:flex;align-items:center;justify-content:space-between;gap:2vw;padding:1vh 1vw 1.2vh;color:#5a4777}
+.story-head b{display:block;font-size:clamp(20px,4vh,34px);color:#7951c7}.story-head small{display:block;font-size:clamp(12px,2.1vh,18px);margin-top:.35vh}.story-head strong{font-size:clamp(17px,3vh,25px);white-space:nowrap}
+.story-progress{height:12px;border-radius:20px;background:#e8ddfa;overflow:hidden;margin:0 1vw 1.8vh}.story-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff9ecf,#9a8aff,#7bdac4)}
+.story-worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw;align-items:stretch}
+.story-world{min-width:0;background:linear-gradient(155deg,#fff,var(--world));border:3px solid #fff;border-radius:22px;padding:1.4vh 1vw;box-shadow:0 5px 16px rgba(80,60,130,.13)}
+.story-world.locked{filter:saturate(.55);opacity:.72}.world-top{display:flex;align-items:center;gap:.8vw;margin-bottom:1vh}.world-top>span{font-size:clamp(30px,7vh,58px)}.world-top div{min-width:0;flex:1}.world-top b{display:block;font-size:clamp(16px,3.2vh,26px);color:#584477}.world-top small{display:block;font-size:clamp(11px,1.9vh,15px);line-height:1.2;margin-top:.3vh}.world-top strong{font-size:clamp(13px,2.5vh,20px);white-space:nowrap}
+.story-quests{display:flex;flex-direction:column;gap:.8vh}.story-quest{width:100%;min-height:8.8vh;display:flex;align-items:center;gap:.7vw;text-align:left;padding:.8vh .7vw;border-radius:14px;background:rgba(255,255,255,.86);border:2px solid #e8ddfa;color:#57476f}.story-quest.available{border-color:#9c85e6;box-shadow:0 2px 0 #d7c8f6}.story-quest.complete{border-color:#70d7ad;background:#edfff6}.story-quest:disabled{opacity:.7}.quest-icon{font-size:clamp(20px,4.2vh,34px);width:2.5vw;min-width:28px;text-align:center}.quest-copy{min-width:0;flex:1}.quest-copy b{display:block;font-size:clamp(12px,2.1vh,18px);line-height:1.15}.quest-copy small{display:block;font-size:clamp(10px,1.65vh,14px);line-height:1.15;margin-top:.35vh}.story-quest>strong{font-size:clamp(11px,1.9vh,15px);white-space:nowrap}
+.story-win{padding:1vh 1vw;background:#e9fff4;border:2px solid #78d9b0;border-radius:14px;color:#216b4b}.story-hint{padding:1vh 1vw;background:#fff8df;border:2px solid #ffdc80;border-radius:14px;color:#76551d}
+@media(max-width:850px){.story-worlds{grid-template-columns:1fr}.story-world{padding:1vh 2vw}.story-quest{min-height:7vh}.quest-icon{width:7vw}}
+@media(max-height:500px){.story-world{padding:.8vh}.story-quest{min-height:9vh}.world-top>span{font-size:6vh}.story-head{padding:.3vh .8vw}.story-progress{margin-bottom:1vh}}
+"""
+ css.write_text(c)
+
+b=root/'app/build.gradle.kts'; v=b.read_text().replace('versionCode = 9','versionCode = 10').replace('versionName = "1.8"','versionName = "1.9"'); b.write_text(v)
+print('Applied Chibi Studio 1.9 Adventure Mode')

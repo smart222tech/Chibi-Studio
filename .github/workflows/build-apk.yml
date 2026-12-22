@@ -11,6 +11,7 @@ on:
       - "scripts/apply_v1_5.py"
       - "scripts/apply_v1_5b.py"
       - "scripts/apply_v1_6.py"
+      - "scripts/apply_v1_7.py"
 
 permissions:
   contents: write
@@ -76,7 +77,15 @@ jobs:
           for file in app/src/main/assets/game/*.js; do node --check "$file"; done
           grep -q 'CHIBI_DAILY_MISSIONS_16' app/src/main/assets/game/app.js
           grep -q 'CHIBI_DAILY_TRANSLATIONS_16' app/src/main/assets/game/i18n.js
-          grep -q 'versionName = "1.6"' app/build.gradle.kts
+
+      - name: Apply Chibi Studio 1.7 level progression
+        run: |
+          python scripts/apply_v1_7.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_LEVEL_XP_17' app/src/main/assets/game/app.js
+          grep -q 'CHIBI_LEVEL_TRANSLATIONS_17' app/src/main/assets/game/i18n.js
+          grep -q 'versionName = "1.7"' app/build.gradle.kts
 
       - name: Persist updated Android project archive
         run: |
@@ -90,7 +99,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v1.6"
+            git commit -m "Update Chibi Studio project to v1.7"
             git push
           fi
 

@@ -115,22 +115,26 @@ jobs:
           python scripts/apply_v2_0.py "$RUNNER_TEMP/chibi/ChibiStudio"
           cd "$RUNNER_TEMP/chibi/ChibiStudio"
           for file in app/src/main/assets/game/*.js; do node --check "$file"; done
-          grep -q 'CHIBI_COMPLETE_TRANSLATIONS_18' app/src/main/assets/game/i18n.js
-          grep -q 'CHIBI_ADVENTURE_MODE_19' app/src/main/assets/game/app.js
-          grep -q 'CHIBI_ADVENTURE_TRANSLATIONS_19' app/src/main/assets/game/i18n.js
-          grep -q 'CHIBI_STORY_RESULT_19' app/src/main/assets/game/games.js
-          test "$(grep -c 'window.recordGameResult(name, score, coins)' app/src/main/assets/game/games.js)" -eq 1
-          grep -q 'id="story"' app/src/main/assets/game/index.html
-          grep -q 'id="musicDock"' app/src/main/assets/game/index.html
-          grep -q 'id="playBack"' app/src/main/assets/game/index.html
-          grep -q 'CHIBI_PET_COMPANIONS_20' app/src/main/assets/game/app.js
-          grep -q 'CHIBI_PET_TRANSLATIONS_20' app/src/main/assets/game/i18n.js
-          grep -q 'CHIBI_I18N_INITIAL_APPLY_20' app/src/main/assets/game/i18n.js
-          grep -q 'CHIBI_PET_STYLE_20' app/src/main/assets/game/style.css
-          grep -q 'id="pets"' app/src/main/assets/game/index.html
-          grep -q 'id="homePet"' app/src/main/assets/game/index.html
-          grep -q 'id="settingsMusicTrack"' app/src/main/assets/game/app.js
-          grep -q 'versionName = "2.0"' app/build.gradle.kts
+          check_marker() { grep -q "$1" "$2" || { echo "MISSING MARKER: $1 in $2"; exit 1; }; echo "OK: $1"; }
+          check_marker CHIBI_COMPLETE_TRANSLATIONS_18 app/src/main/assets/game/i18n.js
+          check_marker CHIBI_ADVENTURE_MODE_19 app/src/main/assets/game/app.js
+          check_marker CHIBI_ADVENTURE_TRANSLATIONS_19 app/src/main/assets/game/i18n.js
+          check_marker CHIBI_STORY_RESULT_19 app/src/main/assets/game/games.js
+          callback_count="$(grep -c 'window.recordGameResult(name, score, coins)' app/src/main/assets/game/games.js)"
+          echo "recordGameResult callback count: $callback_count"
+          test "$callback_count" -eq 1
+          check_marker 'id="story"' app/src/main/assets/game/index.html
+          check_marker 'id="musicDock"' app/src/main/assets/game/index.html
+          check_marker 'id="playBack"' app/src/main/assets/game/index.html
+          check_marker CHIBI_PET_COMPANIONS_20 app/src/main/assets/game/app.js
+          check_marker CHIBI_PET_TRANSLATIONS_20 app/src/main/assets/game/i18n.js
+          check_marker CHIBI_I18N_INITIAL_APPLY_20 app/src/main/assets/game/i18n.js
+          check_marker CHIBI_PET_STYLE_20 app/src/main/assets/game/style.css
+          check_marker 'id="pets"' app/src/main/assets/game/index.html
+          check_marker 'id="homePet"' app/src/main/assets/game/index.html
+          check_marker 'id="settingsMusicTrack"' app/src/main/assets/game/app.js
+          grep -q 'versionName = "2.0"' app/build.gradle.kts || { echo "Wrong app version:"; grep 'versionName' app/build.gradle.kts; exit 1; }
+          echo "All Chibi Studio 2.0 checks passed."
 
       - name: Persist updated Android project archive
         run: |

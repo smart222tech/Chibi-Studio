@@ -75,6 +75,33 @@ css.write_text(css.read_text()+"""
 .badge-row span{font-size:4vh}.badge-row div{flex:1}.badge-row b,.badge-row small{display:block}.badge-row small{font-size:2.2vh;color:#796b91}
 @media(max-height:500px){#dailyMissions{padding:.7vh 1vw}.mission{font-size:1.7vh}.mission-top b{font-size:2.4vh}.mission-top small{font-size:1.5vh}.mission-list{margin-top:.3vh}}
 """)
+ip=game/'i18n.js'
+it=ip.read_text()
+if 'CHIBI_DAILY_TRANSLATIONS_16' not in it:
+    translations = """/* CHIBI_DAILY_TRANSLATIONS_16 */
+Object.assign(WORDS,{
+'Daily Challenges':['Daily Challenges','Tägliche Herausforderungen','Ежедневные задания','Щоденні завдання'],
+'Complete all three and earn 75 bonus coins':['Complete all three and earn 75 bonus coins','Schließe alle drei ab und erhalte 75 Bonusmünzen','Выполни все три и получи 75 бонусных монет','Виконай усі три й отримай 75 бонусних монет'],
+'Play 3 different games':['Play 3 different games','Spiele 3 verschiedene Spiele','Сыграй в 3 разные игры','Зіграй у 3 різні ігри'],
+'Reach 30 points in one game':['Reach 30 points in one game','Erreiche 30 Punkte in einem Spiel','Набери 30 очков за одну игру','Набери 30 балів за одну гру'],
+'Earn 40 game coins':['Earn 40 game coins','Verdiene 40 Spielmünzen','Заработай 40 игровых монет','Зароби 40 ігрових монет'],
+'Claim 75':['Claim 75','75 abholen','Забрать 75','Забрати 75'],
+'Daily reward collected':['Daily reward collected','Tagesbelohnung abgeholt','Ежедневная награда получена','Щоденну нагороду отримано'],
+'Keep playing to unlock your reward':['Keep playing to unlock your reward','Spiele weiter, um deine Belohnung freizuschalten','Продолжай играть, чтобы открыть награду','Продовжуй грати, щоб відкрити нагороду'],
+'Achievements':['Achievements','Erfolge','Достижения','Досягнення'],
+'Finish your first mini-game':['Finish your first mini-game','Beende dein erstes Minispiel','Заверши первую мини-игру','Заверши першу мінігру'],
+'Try five different mini-games':['Try five different mini-games','Probiere fünf verschiedene Minispiele aus','Попробуй пять разных мини-игр','Спробуй п’ять різних мініігор'],
+'Score 100 points in one game':['Score 100 points in one game','Erreiche 100 Punkte in einem Spiel','Набери 100 очков за одну игру','Набери 100 балів за одну гру'],
+'Earn 500 coins from mini-games':['Earn 500 coins from mini-games','Verdiene 500 Münzen mit Minispielen','Заработай 500 монет в мини-играх','Зароби 500 монет у мінііграх'],
+'First Steps':['First Steps','Erste Schritte','Первые шаги','Перші кроки'],
+'Game Explorer':['Game Explorer','Spielentdecker','Исследователь игр','Дослідник ігор'],
+'Score Hunter':['Score Hunter','Punktejäger','Охотник за очками','Мисливець за балами'],
+'Coin Collector':['Coin Collector','Münzsammler','Коллекционер монет','Колекціонер монет'],
+'No record yet':['No record yet','Noch kein Rekord','Рекорда пока нет','Рекорду ще немає']
+});
+"""
+    it=it.replace('function loc(s){',translations+'function loc(s){')
+    ip.write_text(it)
 b=root/'app/build.gradle.kts'
 b.write_text(b.read_text().replace('versionCode = 6','versionCode = 7').replace('versionName = "1.5"','versionName = "1.6"'))
 print('Applied Chibi Studio 1.6 daily challenges and achievements')

@@ -36,8 +36,8 @@ function renderRoom(){
 app.write_text(s)
 idx=game/'index.html'; h=idx.read_text()
 if 'id="room"' not in h:
-    h=h.replace('<button class="big b6" data-go="pets"><span>🐾</span>Pet Friends</button>', '<button class="big b6" data-go="pets"><span>🐾</span>Pet Friends</button>\\n    <button class="big b7" data-go="room"><span>🏡</span>My Room</button>')
-    h=h.replace('<section id="pets" class="screen"><div id="petShowcase"></div></section>', '<section id="pets" class="screen"><div id="petShowcase"></div></section>\\n<section id="room" class="screen"><div id="roomContent"></div></section>')
+    h=h.replace('<button class="big b6" data-go="pets"><span>🐾</span>Pet Friends</button>', '<button class="big b6" data-go="pets"><span>🐾</span>Pet Friends</button>\n    <button class="big b7" data-go="room"><span>🏡</span>My Room</button>')
+    h=h.replace('<section id="pets" class="screen"><div id="petShowcase"></div></section>', '<section id="pets" class="screen"><div id="petShowcase"></div></section>\n<section id="room" class="screen"><div id="roomContent"></div></section>')
 idx.write_text(h)
 css=game/'style.css'; c=css.read_text()
 if 'CHIBI_ROOM_STYLE_22' not in c:

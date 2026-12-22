@@ -8,8 +8,12 @@ if 'CHIBI_LEVEL_XP_17' in s:
     print('Level progression 1.7 already applied')
     raise SystemExit(0)
 s=s.replace("  if(!S.stats) S.stats={played:0,coins:0,high:0};","  if(!S.stats) S.stats={played:0,coins:0,high:0,xp:0};\n  if(typeof S.stats.xp!=='number') S.stats.xp=0;")
-s=s.replace("  $('#dailyMissions').innerHTML='<div class="mission-top">","  const xp=S.stats.xp||0,level=Math.floor(xp/250)+1,into=xp%250;\n  $('#dailyMissions').innerHTML='<div class="mission-top">")
-s=s.replace("'</div>'+\n  '<div class="mission-list">'+","'</div>'+\n  '<div class="level-line"><b>LV '+level+'</b><span>'+into+'/250 XP</span><div class="level-meter"><i style="width:'+Math.round(into/250*100)+'%"></i></div></div>'+\n  '<div class="mission-list">'+")
+s=s.replace("""  $('#dailyMissions').innerHTML='<div class="mission-top">""","""  const xp=S.stats.xp||0,level=Math.floor(xp/250)+1,into=xp%250;
+  $('#dailyMissions').innerHTML='<div class="mission-top">""")
+s=s.replace("""'</div>'+
+  '<div class="mission-list">'+""","""'</div>'+
+  '<div class="level-line"><b>LV '+level+'</b><span>'+into+'/250 XP</span><div class="level-meter"><i style="width:'+Math.round(into/250*100)+'%"></i></div></div>'+
+  '<div class="mission-list">'+""")
 s=s.replace("  S.stats.played=(S.stats.played||0)+1;S.stats.coins=(S.stats.coins||0)+Math.max(0,coins);S.stats.high=Math.max(S.stats.high||0,score);",
 "  S.stats.played=(S.stats.played||0)+1;S.stats.coins=(S.stats.coins||0)+Math.max(0,coins);S.stats.high=Math.max(S.stats.high||0,score);\n  const oldLevel=Math.floor((S.stats.xp||0)/250)+1;S.stats.xp=(S.stats.xp||0)+Math.max(15,Math.floor(score)+Math.floor(Math.max(0,coins)/2));const newLevel=Math.floor(S.stats.xp/250)+1;")
 s=s.replace("  let bonus=0,unlocked=[];","  let bonus=0,unlocked=[];if(newLevel>oldLevel){const levelBonus=(newLevel-oldLevel)*50;bonus+=levelBonus;unlocked.push('Level '+newLevel);}")

@@ -1,5 +1,5 @@
 from pathlib import Path
-import sys
+import re,sys
 root=Path(sys.argv[1]); game=root/'app/src/main/assets/game'
 
 def once(path, marker, transform):
@@ -75,5 +75,5 @@ PET_STYLE=r'''
 '''
 if 'CHIBI_PET_STYLE_20' not in c: css.write_text(c+'\n'+PET_STYLE)
 
-b=root/'app/build.gradle.kts'; v=b.read_text().replace('versionCode = 10','versionCode = 11').replace('versionName = "1.9"','versionName = "2.0"'); b.write_text(v)
+b=root/'app/build.gradle.kts'; v=b.read_text(); v=re.sub(r'versionCode\s*=\s*\d+', 'versionCode = 11', v); v=re.sub(r'versionName\s*=\s*"[^"]+"', 'versionName = "2.0"', v); b.write_text(v)
 print('Applied Chibi Studio 2.0')

@@ -34,6 +34,29 @@ jobs:
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
 
+      - name: Apply Chibi Studio 1.3 update
+        run: |
+          python scripts/apply_v1_3.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'name:.*Starlight Waltz' app/src/main/assets/game/app.js
+          grep -q 'versionName = "1.3"' app/build.gradle.kts
+          grep -q 'Chibi Studio' app/src/main/res/values/strings.xml
+
+      - name: Persist updated Android project archive
+        run: |
+          cd "$RUNNER_TEMP/chibi"
+          find ChibiStudio -type f -exec touch -t 198001010000 {} +
+          zip -X -qr "$GITHUB_WORKSPACE/Chibi_Studio_NEXT.zip" ChibiStudio
+          cd "$GITHUB_WORKSPACE"
+          if ! git diff --quiet -- Chibi_Studio_NEXT.zip; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Chibi_Studio_NEXT.zip
+            git commit -m "Update Chibi Studio project to v1.3"
+            git push
+          fi
+
       - name: Audit current game source for next update
         working-directory: ${{ runner.temp }}/chibi/ChibiStudio
         run: |

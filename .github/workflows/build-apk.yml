@@ -31,28 +31,18 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -q Chibi_Studio_NEXT.zip -d "$RUNNER_TEMP/chibi"
-          test -f "$RUNNER_TEMP/chibi/next/ChibiStudio/settings.gradle.kts"
-          test -f "$RUNNER_TEMP/chibi/next/ChibiStudio/app/build.gradle.kts"
-          python3 - <<'PY'
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-          p = Path(__import__("os").environ["RUNNER_TEMP"]) / "chibi/ChibiStudio/app/src/main/AndroidManifest.xml"
-          ns = "http://schemas.android.com/apk/res/android"
-          ET.register_namespace("android", ns)
-          tree = ET.parse(p)
-          for activity in tree.getroot().findall("./application/activity"):
-              activity.set("{"+ns+"}screenOrientation", "portrait")
-          tree.write(p, encoding="utf-8", xml_declaration=True)
-          PY
+          mv "$RUNNER_TEMP/chibi/next/ChibiStudio" "$RUNNER_TEMP/chibi/ChibiStudio"
+          test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
+          test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
 
       - name: Build debug APK
-        working-directory: ${{ runner.temp }}/chibi/next/ChibiStudio
+        working-directory: ${{ runner.temp }}/chibi/ChibiStudio
         run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Chibi-Studio-APK
-          path: ${{ runner.temp }}/chibi/next/ChibiStudio/app/build/outputs/apk/debug/*.apk
+          path: ${{ runner.temp }}/chibi/ChibiStudio/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14

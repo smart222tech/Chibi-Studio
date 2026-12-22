@@ -38,6 +38,14 @@ def patch_app(s):
 app=game/'app.js'
 once(app,'CHIBI_PET_COMPANIONS_20',patch_app)
 
+# Repair duplicate result callbacks left by earlier incremental patch replays.
+games=game/'games.js'; g=games.read_text()
+callback=re.compile(r'^[ \t]*if \(window\.recordGameResult\) window\.recordGameResult\(name, score, coins\);[ \t]*\n?',re.M)
+matches=list(callback.finditer(g))
+for match in reversed(matches[1:]): g=g[:match.start()]+g[match.end():]
+if 'CHIBI_CALLBACK_DEDUP_20' not in g: g='/* CHIBI_CALLBACK_DEDUP_20 */\n'+g
+games.write_text(g)
+
 idx=game/'index.html'; h=idx.read_text()
 if 'id="pets"' not in h:
     h=h.replace('<button class="big b5" data-go="story"><span>🗺️</span>Adventure</button>', '<button class="big b5" data-go="story"><span>🗺️</span>Adventure</button>\n    <button class="big b6" data-go="pets"><span>🐾</span>Pet Friends</button>')

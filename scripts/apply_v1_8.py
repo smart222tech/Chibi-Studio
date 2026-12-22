@@ -40,7 +40,7 @@ Object.assign(WORDS,{
 translator=r"""
 const TEXT_ORIGINALS=new WeakMap(), ATTR_ORIGINALS=new WeakMap();
 const WORD_ROWS=Object.values(WORDS).filter(v=>Array.isArray(v)&&v.length===4).sort((a,b)=>Math.max(...b.map(x=>x.length))-Math.max(...a.map(x=>x.length)));
-function escapeRegExp(v){return v.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\function escapeRegExp(v){return v.replace(/[.*+?^$|(){}[\]\\]/g,'\\function escapeRegExp(v){return v.replace(/[-[\]{}()*+?.,\^$|#\s]/g,'\\$&');}');}');}
+function escapeRegExp(v){return v.replace(/[.*+?^$|(){}[\]\\]/g,'\\$&');}
 function translateText(source){
  const lang=({en:0,de:1,ru:2,uk:3})[S.language]??0;let out=source;
  for(const row of WORD_ROWS){

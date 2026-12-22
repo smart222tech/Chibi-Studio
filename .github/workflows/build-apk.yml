@@ -50,6 +50,8 @@ jobs:
           find ChibiStudio -type f -exec touch -t 198001010000 {} +
           zip -X -qr "$GITHUB_WORKSPACE/Chibi_Studio_NEXT.zip" ChibiStudio
           cd "$GITHUB_WORKSPACE"
+          git fetch origin main
+          git reset --mixed origin/main
           if ! git diff --quiet -- Chibi_Studio_NEXT.zip; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

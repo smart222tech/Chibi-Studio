@@ -186,7 +186,7 @@ jobs:
           grep -q 'CHIBI_ROOM_DRAG_ROTATE_TRANSLATIONS_24' app/src/main/assets/game/i18n.js
           grep -q 'versionCode = 15' app/build.gradle.kts
           grep -q 'versionName = "2.4"' app/build.gradle.kts
-          echo "Touch furniture and rotation checks passed."
+          echo "Touch furniture, drag gestures, rotation, and source marker checks passed."
 
       - name: Persist updated Android project archive
         run: |

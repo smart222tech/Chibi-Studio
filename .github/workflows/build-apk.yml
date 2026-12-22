@@ -159,6 +159,7 @@ jobs:
           grep -q 'CHIBI_ROOM_TRANSLATIONS_22' app/src/main/assets/game/i18n.js
           grep -q 'id="room"' app/src/main/assets/game/index.html
           grep -q 'versionName = "2.2"' app/build.gradle.kts
+          echo "Room decorator source fixed"
 
       - name: Persist updated Android project archive
         run: |

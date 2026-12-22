@@ -17,6 +17,7 @@ on:
       - "scripts/apply_v1_8.py"
       - "scripts/apply_v2_0.py"
       - "scripts/apply_v2_1.py"
+      - "scripts/apply_v2_2.py"
 
 permissions:
   contents: write
@@ -146,6 +147,18 @@ jobs:
           grep -q 'CHIBI_PET_PLAY_STYLE_21' app/src/main/assets/game/style.css
           grep -q 'CHIBI_PET_PLAY_TRANSLATIONS_21' app/src/main/assets/game/i18n.js
           grep -q 'versionName = "2.1"' app/build.gradle.kts
+
+
+      - name: Apply Chibi Studio 2.2 room decorator
+        run: |
+          python scripts/apply_v2_2.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_ROOM_DECORATOR_22' app/src/main/assets/game/app.js
+          grep -q 'CHIBI_ROOM_STYLE_22' app/src/main/assets/game/style.css
+          grep -q 'CHIBI_ROOM_TRANSLATIONS_22' app/src/main/assets/game/i18n.js
+          grep -q 'id="room"' app/src/main/assets/game/index.html
+          grep -q 'versionName = "2.2"' app/build.gradle.kts
 
       - name: Persist updated Android project archive
         run: |

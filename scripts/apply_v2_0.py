@@ -31,7 +31,7 @@ def patch_app(s):
     s=s.replace("const TITLES = { home: 'Чиби Студия', create: 'Персонаж', studio: 'Студия', games: 'Мини-игры', gacha: 'Гача', story: 'Adventure', play: '' };", "const TITLES = { home: 'Чиби Студия', create: 'Персонаж', studio: 'Студия', games: 'Мини-игры', gacha: 'Гача', story: 'Adventure', pets: 'Pet Friends', play: '' };\n/* CHIBI_PET_COMPANIONS_20 */\n"+PET_CODE)
     s=s.replace("$('#homeName').textContent = curChar().name;", "$('#homeName').textContent = curChar().name;\n  const companion=$('#homePet');if(companion){const p=activePet();companion.innerHTML='<span>'+p.emoji+'</span><small>'+p.name+'</small>';}")
     s=s.replace("({ home: renderHome, create: renderCreate, studio: renderStudio, games: renderGames, gacha: renderGacha, story: renderStory }[name] || (() => {}))();", "({ home: renderHome, create: renderCreate, studio: renderStudio, games: renderGames, gacha: renderGacha, story: renderStory, pets: renderPets }[name] || (() => {}))();")
-    s=s.replace('<select id="musicTrack">'+\"'+opts+'\"+'</select>', '<select id="settingsMusicTrack">'+\"'+opts+'\"+'</select>')
+    s=s.replace('<select id="musicTrack">'+"'+opts+'"+'</select>', '<select id="settingsMusicTrack">'+"'+opts+'"+'</select>')
     s=s.replace("$('#musicTrack').onchange=e=>{S.musicTrack=+e.target.value;save();if(S.music)startMusic();sfx.select();};}", "$('#settingsMusicTrack').onchange=e=>{S.musicTrack=+e.target.value;save();if(S.music)startMusic();syncMusicDock();sfx.select();};}")
     return s
 

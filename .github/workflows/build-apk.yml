@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "Chibi_Studio.zip"
+      - "Chibi_Studio.22.12.26.zip"
       - ".github/workflows/build-apk.yml"
       - "game-overhaul/**"
 
@@ -31,7 +31,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -q Chibi_Studio.zip -d "$RUNNER_TEMP/chibi"
+          unzip -q Chibi_Studio.22.12.26.zip -d "$RUNNER_TEMP/chibi"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
           mkdir -p "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game"

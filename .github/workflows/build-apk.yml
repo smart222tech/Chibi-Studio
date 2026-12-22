@@ -34,6 +34,11 @@ jobs:
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
 
+      - name: Check JavaScript syntax
+        working-directory: ${{ runner.temp }}/chibi/ChibiStudio
+        run: |
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+
       - name: Build debug APK
         working-directory: ${{ runner.temp }}/chibi/ChibiStudio
         run: gradle assembleDebug --stacktrace

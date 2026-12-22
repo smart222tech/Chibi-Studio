@@ -4,9 +4,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "Chibi_Studio.22.12.26.zip"
+      - "Chibi_Studio.3.zip"
       - ".github/workflows/build-apk.yml"
-      - "game-overhaul/**"
 
 permissions:
   contents: read
@@ -31,14 +30,9 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -q Chibi_Studio.22.12.26.zip -d "$RUNNER_TEMP/chibi"
+          unzip -q Chibi_Studio.3.zip -d "$RUNNER_TEMP/chibi"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
-          mkdir -p "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game"
-          cp -R game-overhaul/. "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/"
-          test -s "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/index.html"
-          test -s "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/game.js"
-          node --check "$RUNNER_TEMP/chibi/ChibiStudio/app/src/main/assets/game/studio.js"
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET

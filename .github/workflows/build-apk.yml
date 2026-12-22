@@ -102,17 +102,22 @@ jobs:
           for file in app/src/main/assets/game/*.js; do node --check "$file"; done
           grep -q 'CHIBI_LEVEL_TRANSLATIONS_17' app/src/main/assets/game/i18n.js
 
-      - name: Apply Chibi Studio 1.8 interface and localization
+      - name: Apply Chibi Studio 1.9 Adventure Mode and interface
         run: |
           python scripts/apply_v1_8.py "$RUNNER_TEMP/chibi/ChibiStudio"
           cd "$RUNNER_TEMP/chibi/ChibiStudio"
           for file in app/src/main/assets/game/*.js; do node --check "$file"; done
           grep -q 'CHIBI_COMPLETE_TRANSLATIONS_18' app/src/main/assets/game/i18n.js
+          grep -q 'CHIBI_ADVENTURE_MODE_19' app/src/main/assets/game/app.js
+          grep -q 'CHIBI_ADVENTURE_TRANSLATIONS_19' app/src/main/assets/game/i18n.js
+          grep -q 'CHIBI_STORY_RESULT_19' app/src/main/assets/game/games.js
+          test "$(grep -c 'window.recordGameResult(name, score, coins)' app/src/main/assets/game/games.js)" -eq 1
+          grep -q 'id="story"' app/src/main/assets/game/index.html
           grep -q "name:'Crystal Lagoon'" app/src/main/assets/game/app.js
           grep -q 'id="musicDock"' app/src/main/assets/game/index.html
           grep -q 'id="playBack"' app/src/main/assets/game/index.html
           test "$(grep -o '<script src="i18n.js"></script>' app/src/main/assets/game/index.html | wc -l)" -eq 1
-          grep -q 'versionName = "1.8"' app/build.gradle.kts
+          grep -q 'versionName = "1.9"' app/build.gradle.kts
 
       - name: Persist updated Android project archive
         run: |
@@ -126,7 +131,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v1.8"
+            git commit -m "Update Chibi Studio project to v1.9"
             git push
           fi
 

@@ -189,7 +189,7 @@ jobs:
           grep -q 'id="playBack"' app/src/main/assets/game/index.html
           test "$(grep -o '<script src="i18n.js"></script>' app/src/main/assets/game/index.html | wc -l)" -eq 1
           grep -q 'versionName = "1.8"' app/build.gradle.kts
-
+          
 ');}
           function translateText(source){
             const lang=({en:0,de:1,ru:2,uk:3})[S.language]??0;let out=source;
@@ -214,7 +214,7 @@ jobs:
           it=it.replace("$('#musicTrack').onchange=e=>{S.musicTrack=+e.target.value;save();if(S.music)startMusic();sfx.select();};","$('#settingsMusicTrack').onchange=e=>{S.musicTrack=+e.target.value;save();if(S.music)startMusic();syncMusicDock();sfx.select();};")
           it=it.replace('save();S.music?startMusic():stopMusic();if(S.music)sfx.select();','save();S.music?startMusic():stopMusic();syncMusicDock();if(S.music)sfx.select();')
           ip.write_text(it)
-
+          
           ap=game/'app.js'; s=ap.read_text()
           old="{name:'Festival Lights',bpm:120,wave:'triangle',notes:[523,659,784,1047,784,659,587,698,880,1047,880,698,494,587,740,988]}];"
           new="""{name:'Festival Lights',bpm:120,wave:'triangle',notes:[523,659,784,1047,784,659,587,698,880,1047,880,698,494,587,740,988]},
@@ -236,7 +236,7 @@ jobs:
           if "$('#btnMusic').onclick" not in s:s=s.replace("$('#btnSettings').onclick = openSettings;","$('#btnSettings').onclick = openSettings;\n$('#btnMusic').onclick=()=>{S.music=!S.music;save();S.music?startMusic():stopMusic();syncMusicDock();if(S.music)sfx.select();};\n$('#musicTrack').onchange=e=>{S.musicTrack=+e.target.value;save();if(S.music)startMusic();syncMusicDock();sfx.select();};")
           if "syncMusicDock();\ngo('home');" not in s:s=s.replace("$('#btnSound').textContent = S.sound ? '🔊' : '🔇';\ngo('home');","$('#btnSound').textContent = S.sound ? '🔊' : '🔇';\nsyncMusicDock();\ngo('home');")
           s=s.replace('10 themes · offline','15 themes · offline'); ap.write_text(s)
-
+          
           hp=game/'index.html'; h=hp.read_text()
           h=h.replace('<button id="btnBack" class="round" aria-label="Назад">‹</button>','<button id="btnBack" class="round" aria-label="Back">← Back</button>')
           needle='<button id="btnSound" class="round" aria-label="Sound">🔊</button><button id="btnSettings" class="round" aria-label="Settings">⚙️</button>'
@@ -245,7 +245,7 @@ jobs:
           h=re.sub(r'\n<script src="i18n\.js"></script>','',h)
           if '<script src="i18n.js"></script>' not in h:h=h.replace('<script src="app.js"></script>','<script src="app.js"></script>\n<script src="i18n.js"></script>')
           hp.write_text(h)
-
+          
           gp=game/'games.js'; g=gp.read_text(); marker=chr(36)+'{Math.floor(time)} с</span>'; gp.write_text(g.replace(marker,marker.replace(' с',' sec')))
           css=game/'style.css'; c=css.read_text()
           style=r"""
@@ -280,7 +280,7 @@ jobs:
           grep -q 'id="playBack"' app/src/main/assets/game/index.html
           test "$(grep -o '<script src="i18n.js"></script>' app/src/main/assets/game/index.html | wc -l)" -eq 1
           grep -q 'versionName = "1.8"' app/build.gradle.kts
-
+          
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"

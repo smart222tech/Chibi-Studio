@@ -13,6 +13,7 @@ on:
       - "scripts/apply_v1_6.py"
       - "scripts/apply_v1_7.py"
       - "scripts/apply_v1_7b.py"
+      - "scripts/apply_v1_7c.py"
 
 permissions:
   contents: write
@@ -94,6 +95,13 @@ jobs:
           cd "$RUNNER_TEMP/chibi/ChibiStudio"
           for file in app/src/main/assets/game/*.js; do node --check "$file"; done
           grep -q 'class="level-line"' app/src/main/assets/game/app.js
+
+      - name: Refresh Chibi Studio 1.7 translations
+        run: |
+          python scripts/apply_v1_7c.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_LEVEL_TRANSLATIONS_17' app/src/main/assets/game/i18n.js
 
       - name: Persist updated Android project archive
         run: |

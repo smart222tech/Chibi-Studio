@@ -31,7 +31,6 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -q Chibi_Studio_NEXT.zip -d "$RUNNER_TEMP/chibi"
-          mv "$RUNNER_TEMP/chibi/next/ChibiStudio" "$RUNNER_TEMP/chibi/ChibiStudio"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
           test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
 

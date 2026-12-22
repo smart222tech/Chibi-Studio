@@ -19,6 +19,7 @@ on:
       - "scripts/apply_v2_1.py"
       - "scripts/apply_v2_2.py"
       - "scripts/apply_v2_3.py"
+      - "scripts/apply_v2_4.py"
 
 permissions:
   contents: write
@@ -175,6 +176,18 @@ jobs:
           grep -q 'versionName = "2.3"' app/build.gradle.kts
           echo "Daily login reward streak checks passed."
 
+      - name: Apply Chibi Studio 2.4 touch furniture and rotation
+        run: |
+          python scripts/apply_v2_4.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_ROOM_DRAG_ROTATE_24' app/src/main/assets/game/app.js
+          grep -q 'CHIBI_ROOM_DRAG_ROTATE_STYLE_24' app/src/main/assets/game/style.css
+          grep -q 'CHIBI_ROOM_DRAG_ROTATE_TRANSLATIONS_24' app/src/main/assets/game/i18n.js
+          grep -q 'versionCode = 15' app/build.gradle.kts
+          grep -q 'versionName = "2.4"' app/build.gradle.kts
+          echo "Touch furniture and rotation checks passed."
+
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"
@@ -187,7 +200,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v2.3"
+            git commit -m "Update Chibi Studio project to v2.4"
             git push
           fi
 

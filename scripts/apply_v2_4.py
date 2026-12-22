@@ -37,6 +37,7 @@ if 'CHIBI_ROOM_DRAG_ROTATE_24' not in s:
     if oldmove not in s: raise SystemExit('room move handler missing')
     s=s.replace(oldmove,newmove,1)
     s=s.replace("r.items.push({id:item.id,x:15+(r.items.length%4)*22,y:22+Math.floor(r.items.length/4)*24});","r.items.push({id:item.id,x:15+(r.items.length%4)*22,y:22+Math.floor(r.items.length/4)*24,rot:0});",1)
+    s+='\n/* CHIBI_ROOM_DRAG_ROTATE_24 */\n'
     app.write_text(s,encoding='utf-8')
 css=game/'style.css'; c=css.read_text(encoding='utf-8')
 if 'CHIBI_ROOM_DRAG_ROTATE_STYLE_24' not in c:

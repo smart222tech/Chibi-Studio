@@ -16,6 +16,7 @@ on:
       - "scripts/apply_v1_7c.py"
       - "scripts/apply_v1_8.py"
       - "scripts/apply_v2_0.py"
+      - "scripts/apply_v2_1.py"
 
 permissions:
   contents: write
@@ -136,6 +137,16 @@ jobs:
           grep -q 'versionName = "2.0"' app/build.gradle.kts || { echo "Wrong app version:"; grep 'versionName' app/build.gradle.kts; exit 1; }
           echo "All Chibi Studio 2.0 checks passed."
 
+      - name: Apply Chibi Studio 2.1 pet play
+        run: |
+          python scripts/apply_v2_1.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          grep -q 'CHIBI_PET_PLAY_21' app/src/main/assets/game/app.js
+          grep -q 'CHIBI_PET_PLAY_STYLE_21' app/src/main/assets/game/style.css
+          grep -q 'CHIBI_PET_PLAY_TRANSLATIONS_21' app/src/main/assets/game/i18n.js
+          grep -q 'versionName = "2.1"' app/build.gradle.kts
+
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"
@@ -148,7 +159,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v2.0"
+            git commit -m "Update Chibi Studio project to v2.1"
             git push
           fi
 

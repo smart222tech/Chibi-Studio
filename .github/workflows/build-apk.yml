@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "Chibi_Studio.3.zip"
+      - "Chibi_Studio_NEXT.zip"
       - ".github/workflows/build-apk.yml"
 
 permissions:
@@ -30,9 +30,9 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -q Chibi_Studio.3.zip -d "$RUNNER_TEMP/chibi"
-          test -f "$RUNNER_TEMP/chibi/ChibiStudio/settings.gradle.kts"
-          test -f "$RUNNER_TEMP/chibi/ChibiStudio/app/build.gradle.kts"
+          unzip -q Chibi_Studio_NEXT.zip -d "$RUNNER_TEMP/chibi"
+          test -f "$RUNNER_TEMP/chibi/next/ChibiStudio/settings.gradle.kts"
+          test -f "$RUNNER_TEMP/chibi/next/ChibiStudio/app/build.gradle.kts"
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
@@ -46,13 +46,13 @@ jobs:
           PY
 
       - name: Build debug APK
-        working-directory: ${{ runner.temp }}/chibi/ChibiStudio
+        working-directory: ${{ runner.temp }}/chibi/next/ChibiStudio
         run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: chibi-studio-debug-apk
-          path: ${{ runner.temp }}/chibi/ChibiStudio/app/build/outputs/apk/debug/*.apk
+          name: Chibi-Studio-APK
+          path: ${{ runner.temp }}/chibi/next/ChibiStudio/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14

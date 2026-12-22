@@ -7,6 +7,7 @@ on:
       - "Chibi_Studio_NEXT.zip"
       - ".github/workflows/build-apk.yml"
       - "scripts/apply_v1_3.py"
+      - "scripts/apply_v1_4.py"
 
 permissions:
   contents: write
@@ -44,6 +45,14 @@ jobs:
           grep -q 'versionName = "1.3"' app/build.gradle.kts
           grep -q 'Chibi Studio' app/src/main/res/values/strings.xml
 
+      - name: Apply Chibi Studio 1.4 localization
+        run: |
+          python scripts/apply_v1_4.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          for file in app/src/main/assets/game/*.js; do node --check "$file"; done
+          test -f app/src/main/assets/game/i18n.js
+          grep -q 'versionName = "1.4"' app/build.gradle.kts
+
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"
@@ -56,7 +65,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v1.3"
+            git commit -m "Update Chibi Studio project to v1.4"
             git push
           fi
 

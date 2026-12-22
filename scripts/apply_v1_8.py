@@ -40,7 +40,7 @@ Object.assign(WORDS,{
 translator=r"""
 const TEXT_ORIGINALS=new WeakMap(), ATTR_ORIGINALS=new WeakMap();
 const WORD_ROWS=Object.values(WORDS).filter(v=>Array.isArray(v)&&v.length===4).sort((a,b)=>Math.max(...b.map(x=>x.length))-Math.max(...a.map(x=>x.length)));
-function escapeRegExp(v){return v.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\function escapeRegExp(v){return v.replace(/[-[\]{}()*+?.,\^$|#\s]/g,'\\$&');}');}
+function escapeRegExp(v){return v.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\function escapeRegExp(v){return v.replace(/[.*+?^$|(){}[\]\\]/g,'\\function escapeRegExp(v){return v.replace(/[-[\]{}()*+?.,\^$|#\s]/g,'\\$&');}');}');}
 function translateText(source){
  const lang=({en:0,de:1,ru:2,uk:3})[S.language]??0;let out=source;
  for(const row of WORD_ROWS){
@@ -60,7 +60,9 @@ observer.observe(document.body,{childList:true,subtree:true});
 if 'CHIBI_COMPLETE_TRANSLATIONS_18' not in s:
  a=s.index('function loc(s){'); b=s.index('function openSettings()',a)
  s=s[:a]+extra+'\n'+translator+'\n'+s[b:]
-s=s.replace(r"function escapeRegExp(v){return v.replace(/[-[\]{}()*+?.,\^$|#\s]/g,'\\s=s.replace('Language / Sprache / Язык / Мова','Language')');}",r"function escapeRegExp(v){return v.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\s=s.replace('Language / Sprache / Язык / Мова','Language')');}")
+bad = r"function escapeRegExp(v){return v.replace(/[-[\]{}()*+?.,\^$|#\s]/g,'\\$&');}"
+good = r"function escapeRegExp(v){return v.replace(/[.*+?^$|(){}[\]\\]/g,'\\$&');}"
+s=s.replace(bad,good)
 s=s.replace('Language / Sprache / Язык / Мова','Language').replace('<select id="musicTrack">','<select id="settingsMusicTrack">').replace('10 themes · offline','15 themes · offline')
 s=s.replace("$('#musicTrack').onchange=e=>{S.musicTrack=+e.target.value;save();if(S.music)startMusic();sfx.select();};","$('#settingsMusicTrack').onchange=e=>{S.musicTrack=+e.target.value;save();if(S.music)startMusic();syncMusicDock();sfx.select();};")
 s=s.replace('save();S.music?startMusic():stopMusic();if(S.music)sfx.select();','save();S.music?startMusic():stopMusic();syncMusicDock();if(S.music)sfx.select();')

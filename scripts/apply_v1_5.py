@@ -24,10 +24,11 @@ arc=r"""
     const paintParticles=dt=>{for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;if(p.t<=0)particles.splice(i,1);else{ctx.globalAlpha=Math.min(1,p.t*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;};
     const hudUpdate=()=>{hud.innerHTML='<span>✨ '+score+'</span><span>⏱ '+Math.ceil(time)+'s</span><span>🔥 x'+Math.max(1,combo)+'</span>';};
     hudUpdate();
-    return {
-      pointerdown(p){inputWorld(p);},
-      pointermove(p){if(inputWorld.move)inputWorld.move(p);},
-      update(dt){if(ended)return;time-=dt;updateWorld(dt,{add,burst,get score(){return score;},set score(v){score=v;},get time(){return time;},finish:finishNow});for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt;if(p.t<=0)particles.splice(i,1);}shake=Math.max(0,shake-dt);if(Math.floor(time)!==Math.floor(time+dt))hudUpdate();if(time<=0)finishNow();},
+    api={
+      add, finish:finishNow,
+      pointerdown(p){window.__chibiArcadeApi=api;inputWorld(p);},
+      pointermove(p){window.__chibiArcadeApi=api;if(inputWorld.move)inputWorld.move(p);},
+      update(dt){window.__chibiArcadeApi=api;if(ended)return;time-=dt;updateWorld(dt,{add,burst,get score(){return score;},set score(v){score=v;},get time(){return time;},finish:finishNow});for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt;if(p.t<=0)particles.splice(i,1);}shake=Math.max(0,shake-dt);if(Math.floor(time)!==Math.floor(time+dt))hudUpdate();if(time<=0)finishNow();},
       draw(){ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake*30,(Math.random()-.5)*shake*30);drawWorld({score,time,combo,img,add,burst});ctx.restore();for(const p of particles){ctx.globalAlpha=Math.min(1,p.t*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;}
     };
     return api;

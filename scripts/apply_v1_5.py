@@ -20,9 +20,9 @@ arc=r"""
     let time=seconds,score=0,ended=false,particles=[],combo=0,shake=0,api;
     const finishNow=()=>{if(ended)return;ended=true;finish(kind,score,Math.max(3,Math.floor(score/2)+combo));};
     const burst=(x,y,color='#fff',n=9)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=70+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.55+Math.random()*.5,color,r:4+Math.random()*7});}};
-    const add=(n,x=W/2,y=H/2)=>{score=Math.max(0,score+n);combo=n>0?combo+1:0;burst(x,y,n>0?'#fff1a8':'#ff829c',n>0?12:7);if(n>0)sfx.coin();else{sfx.hit();shake=.2;}};
+    let hudUpdate;\n    const add=(n,x=W/2,y=H/2)=>{score=Math.max(0,score+n);combo=n>0?combo+1:0;burst(x,y,n>0?'#fff1a8':'#ff829c',n>0?12:7);if(n>0)sfx.coin();else{sfx.hit();shake=.2;}if(hudUpdate)hudUpdate();};
     const paintParticles=dt=>{for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;if(p.t<=0)particles.splice(i,1);else{ctx.globalAlpha=Math.min(1,p.t*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;};
-    const hudUpdate=()=>{hud.innerHTML='<span>✨ '+score+'</span><span>⏱ '+Math.ceil(time)+'s</span><span>🔥 x'+Math.max(1,combo)+'</span>';};
+    hudUpdate=()=>{hud.innerHTML='<span>✨ '+score+'</span><span>⏱ '+Math.ceil(time)+'s</span><span>🔥 x'+Math.max(1,combo)+'</span>';};
     hudUpdate();
     api={
       add, finish:finishNow,
@@ -35,7 +35,7 @@ arc=r"""
   }
   function bubblesGame(img){
     const bubbles=[];let spawn=0,miss=0;
-    const input=p=>{let i=bubbles.findIndex(b=>Math.hypot(b.x-p.x,b.y-p.y)<b.r+22);if(i>=0){const b=bubbles.splice(i,1)[0];if(b.bad){miss++;sfx.bad();}else{bubblesGame.last=0;state.add(b.value,b.x,b.y);sfx.bubble();}}};
+    const input=p=>{let i=bubbles.findIndex(b=>Math.hypot(b.x-p.x,b.y-p.y)<b.r+22);if(i>=0){const b=bubbles.splice(i,1)[0];if(b.bad){miss++;sfx.bad();}else{bubblesGame.last=0;window.__chibiArcadeApi.add(b.value,b.x,b.y);sfx.bubble();}}};
     let state;
     state=arcadeBase('bubbles',img,({score,time,combo})=>{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#83d9ff');g.addColorStop(1,'#c7a6ff');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(const b of bubbles){const gr=ctx.createRadialGradient(b.x-b.r*.3,b.y-b.r*.35,2,b.x,b.y,b.r);gr.addColorStop(0,'#fff');gr.addColorStop(.25,b.bad?'#ff8b9b':'#b7f4ff');gr.addColorStop(1,b.bad?'#db3d75':'#688be8');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=5;ctx.stroke();ctx.font='42px sans-serif';ctx.textAlign='center';ctx.fillText(b.bad?'💣':b.value===5?'💎':'⭐',b.x,b.y+14);}ctx.fillStyle='#fff';ctx.font='bold 34px sans-serif';ctx.fillText('POP THE MAGIC BUBBLES',W/2,80);},(dt,api)=>{spawn-=dt;if(spawn<=0){spawn=.35+Math.random()*.45;bubbles.push({x:70+Math.random()*(W-140),y:H+60,r:30+Math.random()*28,vy:100+Math.random()*150,vx:(Math.random()-.5)*55,bad:Math.random()<.14,value:Math.random()<.08?5:1});}for(let i=bubbles.length-1;i>=0;i--){const b=bubbles[i];b.y-=b.vy*dt;b.x+=b.vx*dt;if(b.y<-80){bubbles.splice(i,1);if(!b.bad)miss++;}}if(miss>=8)api.finish();},{down:input});
     return state;

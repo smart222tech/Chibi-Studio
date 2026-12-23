@@ -51,7 +51,7 @@ if "window.ChibiSaveData.normalize(s, defaultChar)" not in source:
 
 build = root / "app/build.gradle.kts"
 gradle = build.read_text(encoding="utf-8")
-gradle = re.sub(r"versionCode\s*=\s*\\d+", "versionCode = 19", gradle)
+gradle = re.sub(r"versionCode\s*=\s*\d+", "versionCode = 19", gradle)
 gradle = re.sub(r'versionName\s*=\s*"[^"]+"', 'versionName = "2.8"', gradle)
 build.write_text(gradle, encoding="utf-8")
 

@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const source = fs.readFileSync('app/src/main/assets/game/save-data.js', 'utf8');
+const projectRoot = process.argv[2] || '.';
+const source = fs.readFileSync(require('node:path').join(projectRoot, 'app/src/main/assets/game/save-data.js'), 'utf8');
 const sandbox = { window: {} };
 vm.runInNewContext(source, sandbox, { filename: 'save-data.js' });
 const normalize = sandbox.window.ChibiSaveData.normalize;

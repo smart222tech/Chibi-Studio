@@ -51,8 +51,8 @@ if "window.ChibiSaveData.normalize(s, defaultChar)" not in source:
 
 build = root / "app/build.gradle.kts"
 gradle = build.read_text(encoding="utf-8")
-gradle = re.sub(r"versionCode\\s*=\\s*\\d+", "versionCode = 19", gradle)
-gradle = re.sub(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "2.8"', gradle)
+gradle = re.sub(r"versionCode\s*=\s*\\d+", "versionCode = 19", gradle)
+gradle = re.sub(r'versionName\s*=\s*"[^"]+"', 'versionName = "2.8"', gradle)
 build.write_text(gradle, encoding="utf-8")
 
 changelog = root / "CHANGELOG.md"
@@ -60,7 +60,7 @@ if changelog.exists():
     old = changelog.read_text(encoding="utf-8")
     if "## 2.8" not in old:
         changelog.write_text(
-            "## 2.8\\n- Hardened local character-save recovery: six slots are normalized, invalid entries are safely replaced, and the selected slot is range-checked.\\n- Existing save keys and valid character data remain compatible.\\n\\n" + old,
+            "## 2.8\n- Hardened local character-save recovery: six slots are normalized, invalid entries are safely replaced, and the selected slot is range-checked.\n- Existing save keys and valid character data remain compatible.\n\n" + old,
             encoding="utf-8"
         )
 print("Applied Chibi Studio 2.8 save-data recovery")

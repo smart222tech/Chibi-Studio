@@ -21,6 +21,7 @@ on:
       - "scripts/apply_v2_3.py"
       - "scripts/apply_v2_4.py"
       - "scripts/apply_v2_5.py"
+      - "scripts/apply_v2_6.py"
 
 permissions:
   contents: write
@@ -197,6 +198,14 @@ jobs:
           grep -q 'CHIBI_ANIME_ATELIER_25' app/src/main/assets/game/anime-atelier.js
           grep -q 'versionName = "2.5"' app/build.gradle.kts
 
+      - name: Apply Chibi Studio 2.6 anime scene lighting
+        run: |
+          python scripts/apply_v2_6.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          node --check app/src/main/assets/game/anime-scenes.js
+          grep -q 'CHIBI_ANIME_SCENES_26' app/src/main/assets/game/anime-scenes.js
+          grep -q 'versionName = "2.6"' app/build.gradle.kts
+
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"
@@ -209,7 +218,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v2.5"
+            git commit -m "Update Chibi Studio project to v2.6"
             git push
           fi
 

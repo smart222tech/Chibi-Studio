@@ -22,6 +22,7 @@ on:
       - "scripts/apply_v2_4.py"
       - "scripts/apply_v2_5.py"
       - "scripts/apply_v2_6.py"
+      - "scripts/apply_v2_7.py"
 
 permissions:
   contents: write
@@ -205,6 +206,17 @@ jobs:
           node --check app/src/main/assets/game/anime-scenes.js
           grep -q 'CHIBI_ANIME_SCENES_26' app/src/main/assets/game/anime-scenes.js
           grep -q 'versionName = "2.6"' app/build.gradle.kts
+
+      - name: Apply Chibi Studio 2.7 room layout presets
+        run: |
+          python scripts/apply_v2_7.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          node --check app/src/main/assets/game/room-presets.js
+          grep -q 'CHIBI_ROOM_PRESETS_27' app/src/main/assets/game/room-presets.js
+          grep -q 'CHIBI_ROOM_PRESETS_STYLE_27' app/src/main/assets/game/room-presets.css
+          grep -q 'versionCode = 18' app/build.gradle.kts
+          grep -q 'versionName = "2.7"' app/build.gradle.kts
+          echo "Room preset validation passed."
 
       - name: Persist updated Android project archive
         run: |

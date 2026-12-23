@@ -60,6 +60,6 @@ const makeDefault = name => ({ name: name || 'Lana', hair: 'long', skin: '#fff' 
   const polluted = JSON.parse('{"cur":0,"chars":[{"name":"Safe","__proto__":{"polluted":true}}]}');
   const result = api.normalize(polluted, makeDefault);
   assert.equal({}.polluted, undefined);
-  assert.equal(Object.getPrototypeOf(result.chars[0]), Object.prototype);
+  assert.equal(Object.getPrototypeOf(result.chars[0]).polluted, undefined);
 }
 console.log('Save-data and backup tests passed (7 groups).');

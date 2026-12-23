@@ -22,7 +22,7 @@ on:
       - "scripts/apply_v2_4.py"
       - "scripts/apply_v2_5.py"
       - "scripts/apply_v2_6.py"
-      - "scripts/apply_v2_7.py"
+      - "scripts/apply_v2_7.py"\n      - "scripts/apply_v2_8.py"\n      - "scripts/test_save_data.js"
 
 permissions:
   contents: write
@@ -217,6 +217,20 @@ jobs:
           grep -q 'versionCode = 18' app/build.gradle.kts
           grep -q 'versionName = "2.7"' app/build.gradle.kts
           echo "Room preset validation passed."
+
+      - name: Apply Chibi Studio 2.8 save-data recovery
+        run: |
+          python scripts/apply_v2_8.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          node --check app/src/main/assets/game/save-data.js
+          node --check app/src/main/assets/game/app.js
+          node scripts/test_save_data.js
+          grep -q 'CHIBI_SAVE_DATA_RECOVERY_28' app/src/main/assets/game/save-data.js
+          grep -q 'window.ChibiSaveData.normalize(s, defaultChar)' app/src/main/assets/game/app.js
+          grep -q 'save-data.js' app/src/main/assets/game/index.html
+          grep -q 'versionCode = 19' app/build.gradle.kts
+          grep -q 'versionName = "2.8"' app/build.gradle.kts
+          echo "Save-data recovery validation passed."
 
       - name: Persist updated Android project archive
         run: |

@@ -11,16 +11,24 @@ if 'save-data.js' not in html:
 
 build = root / "app/build.gradle.kts"
 gradle = build.read_text(encoding="utf-8")
-gradle = re.sub(r"versionCode\\s*=\\s*\\d+", "versionCode = 20", gradle)
-gradle = re.sub(r'versionName\\s*=\\s*"[^"]+"', 'versionName = "2.9"', gradle)
+gradle = gradle.replace("versionCode = 19", "versionCode = 20")
+gradle = gradle.replace('versionName = "2.8"', 'versionName = "2.9"')
 build.write_text(gradle, encoding="utf-8")
 
 changelog = root / "CHANGELOG.md"
 if changelog.exists():
     old = changelog.read_text(encoding="utf-8")
-    if "## 2.9" not in old:
+            """## 2.9
+- Added a versioned JSON backup/restore engine for all game-save fields, including characters and room state.
+- Backup restore validates format/version and reuses the same six-slot recovery rules; no legacy save key is changed.
+
+""" + old,
         changelog.write_text(
-            "## 2.9\\n- Added a versioned JSON backup/restore engine for all game-save fields, including characters and room state.\\n- Backup restore validates format/version and reuses the same six-slot recovery rules; no legacy save key is changed.\\n\\n" + old,
+            """## 2.9
+- Added a versioned JSON backup/restore engine for all game-save fields, including characters and room state.
+- Backup restore validates format/version and reuses the same six-slot recovery rules; no legacy save key is changed.
+
+""" + old,
             encoding="utf-8"
         )
 print("Applied Chibi Studio 2.9 backup engine")

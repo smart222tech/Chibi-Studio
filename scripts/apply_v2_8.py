@@ -22,10 +22,11 @@ helper = r"""/* CHIBI_SAVE_DATA_RECOVERY_28 */
       const item = source[index];
       if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
       const base = makeDefault();
-      const merged = Object.assign(base, item);
+      const fallbackName = base.name;
+      const merged = Object.assign({}, base, item);
       merged.name = typeof item.name === 'string' && item.name.trim()
         ? item.name.trim().slice(0, 14)
-        : base.name;
+        : fallbackName;
       return merged;
     });
     const current = Number.isInteger(data.cur) && data.cur >= 0 && data.cur < 6 ? data.cur : 0;

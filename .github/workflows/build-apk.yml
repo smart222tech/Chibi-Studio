@@ -20,6 +20,7 @@ on:
       - "scripts/apply_v2_2.py"
       - "scripts/apply_v2_3.py"
       - "scripts/apply_v2_4.py"
+      - "scripts/apply_v2_5.py"
 
 permissions:
   contents: write
@@ -188,6 +189,14 @@ jobs:
           grep -q 'versionName = "2.4"' app/build.gradle.kts
           echo "Touch furniture, drag gestures, rotation, and source marker checks passed."
 
+      - name: Apply Chibi Studio 2.5 anime atelier
+        run: |
+          python scripts/apply_v2_5.py "$RUNNER_TEMP/chibi/ChibiStudio"
+          cd "$RUNNER_TEMP/chibi/ChibiStudio"
+          node --check app/src/main/assets/game/anime-atelier.js
+          grep -q 'CHIBI_ANIME_ATELIER_25' app/src/main/assets/game/anime-atelier.js
+          grep -q 'versionName = "2.5"' app/build.gradle.kts
+
       - name: Persist updated Android project archive
         run: |
           cd "$RUNNER_TEMP/chibi"
@@ -200,7 +209,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Chibi_Studio_NEXT.zip
-            git commit -m "Update Chibi Studio project to v2.4"
+            git commit -m "Update Chibi Studio project to v2.5"
             git push
           fi
 

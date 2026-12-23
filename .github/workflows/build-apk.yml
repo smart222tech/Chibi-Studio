@@ -22,7 +22,9 @@ on:
       - "scripts/apply_v2_4.py"
       - "scripts/apply_v2_5.py"
       - "scripts/apply_v2_6.py"
-      - "scripts/apply_v2_7.py"\n      - "scripts/apply_v2_8.py"\n      - "scripts/test_save_data.js"
+      - "scripts/apply_v2_7.py"
+      - "scripts/apply_v2_8.py"
+      - "scripts/test_save_data.js"
 
 permissions:
   contents: write

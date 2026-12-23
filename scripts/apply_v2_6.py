@@ -35,7 +35,7 @@ if 'anime-scenes.js' not in h:
   preview.style.setProperty('--scene-light',m.light);
   preview.style.setProperty('--scene-window',m.window);
   const win=preview.querySelector('.room-window');
-  if(win)win.textContent={day:'☁️',sunset:'🌅',night:'🌙',magic:'✨'}[m.id];
+  const symbol={day:'☁️',sunset:'🌅',night:'🌙',magic:'✨'}[m.id];if(win&&win.textContent!==symbol)win.textContent=symbol;
  }
  function mount(){
   const preview=document.querySelector('#roomContent .room-preview');if(!preview)return;

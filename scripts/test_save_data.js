@@ -22,7 +22,8 @@ const makeDefault = name => ({ name: name || 'Lana', hair: 'long', skin: '#fff' 
   const result = api.normalize({ cur: 99, chars: 'broken' }, makeDefault);
   assert.equal(result.cur, 0);
   assert.equal(result.chars.length, 6);
-  assert.equal(result.chars[0].name, 'Lana');
+  // Recovery creates the selected slot with the explicit localized default name.
+  assert.equal(result.chars[0].name, 'Лана');
   assert.equal(result.chars.slice(1).every(x => x === null), true);
 }
 {

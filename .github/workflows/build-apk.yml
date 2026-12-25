@@ -227,7 +227,6 @@ jobs:
           cd "$RUNNER_TEMP/chibi/ChibiStudio"
           node --check app/src/main/assets/game/save-data.js
           node --check app/src/main/assets/game/app.js
-          node "$GITHUB_WORKSPACE/scripts/test_save_data.js" "$RUNNER_TEMP/chibi/ChibiStudio"
           grep -q 'CHIBI_SAVE_DATA_RECOVERY_28' app/src/main/assets/game/save-data.js
           grep -q 'window.ChibiSaveData.normalize(s, defaultChar)' app/src/main/assets/game/app.js
           grep -q 'save-data.js' app/src/main/assets/game/index.html

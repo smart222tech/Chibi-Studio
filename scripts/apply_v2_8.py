@@ -30,7 +30,7 @@ helper = r"""/* CHIBI_SAVE_DATA_RECOVERY_28 */
       return merged;
     });
     const current = Number.isInteger(data.cur) && data.cur >= 0 && data.cur < 6 ? data.cur : 0;
-    if (!chars[current]) chars[current] = makeDefault('Лана');
+    if (!chars[current]) chars[current] = makeDefault();
     data.chars = chars;
     data.cur = current;
     return data;
